@@ -1,0 +1,34 @@
+{
+  "id": "frontend-all",
+  "name": "Taaruu Full Frontend Suite (Web + Next.js + Expo + Monorepo)",
+  "description": "Complete core + frontend suite for teams and monorepos running React, Next.js App Router, Expo/React Native, Tailwind CSS, and shadcn/ui together.",
+  "domains": ["core", "frontend"],
+  "rules": ["rules/AGENTS.md"],
+  "skills": [
+    "core-feature-architecture",
+    "core-typescript-zod",
+    "fe-react-patterns",
+    "fe-nextjs-production",
+    "fe-expo-offline-native",
+    "fe-tanstack-zustand-auth",
+    "fe-tailwind-shadcn-base",
+    "fe-testing-tdd",
+    "fe-perf-security",
+    "fe-design-system",
+    "fe-motion-interactions",
+    "fe-onboarding-forms-auth"
+  ],
+  "agents": [
+    "taaruu-architect",
+    "taaruu-reviewer",
+    "taaruu-tester",
+    "taaruu-perf-a11y",
+    "taaruu-designer",
+    "taaruu-ux-critic"
+  ],
+  "hooks": [
+    "scripts/hooks/session-context.mjs",
+    "scripts/hooks/pre-command-guard.mjs",
+    "scripts/hooks/frontend-guard.mjs"
+  ]
+}

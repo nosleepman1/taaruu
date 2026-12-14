@@ -1,0 +1,33 @@
+{
+  "name": "taaruu",
+  "version": "1.0.0",
+  "description": "Modular, cross-harness AI agent, skills, rules, hooks, and scaffolding suite for React, Next.js, Expo, Tailwind, and shadcn/ui.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "taaruu": "./scripts/cli.mjs"
+  },
+  "scripts": {
+    "validate": "node scripts/cli.mjs validate",
+    "test": "node --test tests/*.test.mjs",
+    "list": "node scripts/cli.mjs list",
+    "detect": "node scripts/cli.mjs detect"
+  },
+  "keywords": [
+    "ai-agent",
+    "skills",
+    "antigravity",
+    "claude-code",
+    "react",
+    "nextjs",
+    "expo",
+    "tailwind",
+    "shadcn",
+    "tanstack-query",
+    "zustand",
+    "zod"
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "name": "taaruu",
+  "version": "1.0.0",
+  "domains": [
+    "core",
+    "frontend"
+  ],
+  "plannedDomains": [
+    "backend",
+    "devops"
+  ],
+  "skills": [
+    {
+      "id": "core-feature-architecture",
+      "domain": "core",
+      "stacks": ["react", "nextjs", "expo", "monorepo"],
+      "path": "skills/core-feature-architecture/SKILL.md"
+    },
+    {
+      "id": "core-typescript-zod",
+      "domain": "core",
+      "stacks": ["typescript", "react", "nextjs", "expo"],
+      "path": "skills/core-typescript-zod/SKILL.md"
+    },
+    {
+      "id": "fe-react-patterns",
+      "domain": "frontend",
+      "stacks": ["react", "nextjs", "expo"],
+      "path": "skills/fe-react-patterns/SKILL.md"
+    },
+    {
+      "id": "fe-nextjs-production",
+      "domain": "frontend",
+      "stacks": ["nextjs"],
+      "path": "skills/fe-nextjs-production/SKILL.md"
+    },
+    {
+      "id": "fe-expo-offline-native",
+      "domain": "frontend",
+      "stacks": ["expo"],
+      "path": "skills/fe-expo-offline-native/SKILL.md"
+    },
+    {
+      "id": "fe-tanstack-zustand-auth",
+      "domain": "frontend",
+      "stacks": ["react", "nextjs", "expo"],
+      "path": "skills/fe-tanstack-zustand-auth/SKILL.md"
+    },
+    {
+      "id": "fe-tailwind-shadcn-base",
+      "domain": "frontend",
+      "stacks": ["react", "nextjs", "expo", "tailwind", "shadcn"],
+      "path": "skills/fe-tailwind-shadcn-base/SKILL.md"
+    },
+    {
+      "id": "fe-testing-tdd",
+      "domain": "frontend",
+      "stacks": ["react", "nextjs", "expo"],
+      "path": "skills/fe-testing-tdd/SKILL.md"
+    },
+    {
+      "id": "fe-perf-security",
+      "domain": "frontend",
+      "stacks": ["react", "nextjs", "expo"],
+      "path": "skills/fe-perf-security/SKILL.md"
+    },
+    {
+      "id": "fe-design-system",
+      "domain": "frontend",
+      "stacks": ["react", "nextjs", "expo", "tailwind", "shadcn"],
+      "path": "skills/fe-design-system/SKILL.md"
+    },
+    {
+      "id": "fe-motion-interactions",
+      "domain": "frontend",
+      "stacks": ["react", "nextjs", "expo", "tailwind", "shadcn"],
+      "path": "skills/fe-motion-interactions/SKILL.md"
+    },
+    {
+      "id": "fe-onboarding-forms-auth",
+      "domain": "frontend",
+      "stacks": ["react", "nextjs", "expo", "tailwind", "shadcn"],
+      "path": "skills/fe-onboarding-forms-auth/SKILL.md"
+    }
+  ],
+  "agents": [
+    {
+      "id": "taaruu-architect",
+      "domain": "frontend",
+      "stacks": ["react", "nextjs", "expo"],
+      "path": "agents/taaruu-architect.md"
+    },
+    {
+      "id": "taaruu-reviewer",
+      "domain": "frontend",
+      "stacks": ["react", "nextjs", "expo"],
+      "path": "agents/taaruu-reviewer.md"
+    },
+    {
+      "id": "taaruu-tester",
+      "domain": "frontend",
+      "stacks": ["react", "nextjs", "expo"],
+      "path": "agents/taaruu-tester.md"
+    },
+    {
+      "id": "taaruu-perf-a11y",
+      "domain": "frontend",
+      "stacks": ["react", "nextjs", "expo"],
+      "path": "agents/taaruu-perf-a11y.md"
+    },
+    {
+      "id": "taaruu-designer",
+      "domain": "frontend",
+      "stacks": ["react", "nextjs", "expo", "tailwind", "shadcn"],
+      "path": "agents/taaruu-designer.md"
+    },
+    {
+      "id": "taaruu-ux-critic",
+      "domain": "frontend",
+      "stacks": ["react", "nextjs", "expo", "tailwind", "shadcn"],
+      "path": "agents/taaruu-ux-critic.md"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "frontend-react",
+      "path": "profiles/frontend-react.json"
+    },
+    {
+      "id": "frontend-nextjs",
+      "path": "profiles/frontend-nextjs.json"
+    },
+    {
+      "id": "frontend-expo",
+      "path": "profiles/frontend-expo.json"
+    },
+    {
+      "id": "frontend-all",
+      "path": "profiles/frontend-all.json"
+    }
+  ],
+  "hooks": [
+    "scripts/hooks/session-context.mjs",
+    "scripts/hooks/pre-command-guard.mjs",
+    "scripts/hooks/frontend-guard.mjs"
+  ],
+  "templates": [
+    "templates/shared/result.ts",
+    "templates/shared/env.web.ts",
+    "templates/shared/env.expo.ts",
+    "templates/shared/query-client.web.ts",
+    "templates/shared/query-client.expo.ts",
+    "templates/shared/http-client.web.ts",
+    "templates/shared/http-client.expo.ts",
+    "templates/shared/session.store.ts",
+    "templates/nextjs/safe-action.ts",
+    "templates/components/shadcn-cva-component.tsx",
+    "templates/components/tactile-button.tsx",
+    "templates/components/multi-step-form.tsx",
+    "templates/components/social-auth-buttons.tsx",
+    "templates/components/skeleton-card.tsx"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "taaruu",
+  "version": "1.0.0",
+  "description": "Production-grade AI engineering rules, skills, specialized agents, and safety hooks for React, Next.js App Router, Expo/React Native, Tailwind CSS, and shadcn/ui.",
+  "skills": "./skills",
+  "agents": "./agents",
+  "hooks": "./hooks.json"
+}

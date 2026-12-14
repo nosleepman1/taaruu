@@ -1,0 +1,100 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+function copyRecursive(src, dest, dryRun, operations) {
+  const stat = fs.statSync(src);
+  if (stat.isDirectory()) {
+    if (!dryRun) fs.mkdirSync(dest, { recursive: true });
+    for (const entry of fs.readdirSync(src)) {
+      copyRecursive(path.join(src, entry), path.join(dest, entry), dryRun, operations);
+    }
+    return;
+  }
+  operations.push(dest);
+  if (!dryRun) {
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(src, dest);
+  }
+}
+
+function writeJsonFile(dest, data, dryRun, operations) {
+  operations.push(dest);
+  if (!dryRun) {
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
+  }
+}
+
+function loadProfile(rootDir, profileId) {
+  const profilePath = path.join(rootDir, 'profiles', `${profileId}.json`);
+  if (!fs.existsSync(profilePath)) {
+    throw new Error(`Unknown profile "${profileId}". Expected ${profilePath}`);
+  }
+  return JSON.parse(fs.readFileSync(profilePath, 'utf8'));
+}
+
+function installAntigravityBundle(rootDir, destDir, profile, dryRun, operations) {
+  const bundleRoot = path.join(destDir, '.agents', 'plugins', 'taaruu');
+  copyRecursive(path.join(rootDir, 'plugin.json'), path.join(bundleRoot, 'plugin.json'), dryRun, operations);
+  copyRecursive(path.join(rootDir, 'hooks.json'), path.join(bundleRoot, 'hooks.json'), dryRun, operations);
+  copyRecursive(path.join(rootDir, 'rules', 'AGENTS.md'), path.join(bundleRoot, 'rules', 'AGENTS.md'), dryRun, operations);
+  copyRecursive(path.join(rootDir, 'scripts', 'hooks'), path.join(bundleRoot, 'scripts', 'hooks'), dryRun, operations);
+  copyRecursive(path.join(rootDir, 'scripts', 'lib', 'detect.mjs'), path.join(bundleRoot, 'scripts', 'lib', 'detect.mjs'), dryRun, operations);
+
+  for (const skillId of profile.skills ?? []) {
+    copyRecursive(path.join(rootDir, 'skills', skillId), path.join(bundleRoot, 'skills', skillId), dryRun, operations);
+  }
+  for (const agentId of profile.agents ?? []) {
+    copyRecursive(path.join(rootDir, 'agents', `${agentId}.md`), path.join(bundleRoot, 'agents', `${agentId}.md`), dryRun, operations);
+  }
+}
+
+function installClaudeBundle(rootDir, destDir, profile, dryRun, operations) {
+  const claudeRoot = path.join(destDir, '.claude');
+  const pluginMeta = JSON.parse(fs.readFileSync(path.join(rootDir, '.claude-plugin', 'plugin.json'), 'utf8'));
+
+  writeJsonFile(path.join(claudeRoot, '.claude-plugin', 'plugin.json'), {
+    ...pluginMeta,
+    profile: profile.id,
+  }, dryRun, operations);
+  copyRecursive(path.join(rootDir, 'rules', 'AGENTS.md'), path.join(claudeRoot, 'CLAUDE.md'), dryRun, operations);
+  copyRecursive(path.join(rootDir, 'hooks.json'), path.join(claudeRoot, 'hooks.json'), dryRun, operations);
+  copyRecursive(path.join(rootDir, 'scripts', 'hooks'), path.join(claudeRoot, 'scripts', 'hooks'), dryRun, operations);
+  copyRecursive(path.join(rootDir, 'scripts', 'lib', 'detect.mjs'), path.join(claudeRoot, 'scripts', 'lib', 'detect.mjs'), dryRun, operations);
+
+  for (const skillId of profile.skills ?? []) {
+    copyRecursive(path.join(rootDir, 'skills', skillId), path.join(claudeRoot, 'skills', skillId), dryRun, operations);
+  }
+  for (const agentId of profile.agents ?? []) {
+    copyRecursive(path.join(rootDir, 'agents', `${agentId}.md`), path.join(claudeRoot, 'agents', `${agentId}.md`), dryRun, operations);
+  }
+}
+
+/**
+ * Install a Taaruu profile into Antigravity (.agents/plugins/taaruu), Claude Code (.claude/), or both.
+ */
+export function installProfile({ rootDir, profileId, target = 'both', destDir, dryRun = false }) {
+  if (!destDir) throw new Error('Destination directory (destDir) is required');
+  if (!['antigravity', 'claude', 'both'].includes(target)) {
+    throw new Error(`Invalid target "${target}". Expected antigravity, claude, or both.`);
+  }
+
+  const profile = loadProfile(rootDir, profileId);
+  const operations = [];
+
+  if (target === 'antigravity' || target === 'both') {
+    installAntigravityBundle(rootDir, destDir, profile, dryRun, operations);
+  }
+  if (target === 'claude' || target === 'both') {
+    installClaudeBundle(rootDir, destDir, profile, dryRun, operations);
+  }
+
+  return {
+    profileId: profile.id,
+    target,
+    destDir,
+    dryRun,
+    filesCount: operations.length,
+    files: operations,
+  };
+}

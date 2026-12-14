@@ -1,0 +1,33 @@
+{
+  "id": "frontend-expo",
+  "name": "Taaruu Frontend — Expo / React Native Offline-First + NativeWind",
+  "description": "Production Expo Router, NativeWind v4 + React Native Reusables, MMKV + TanStack Query offline-first sync, SecureStore auth, Design Engineering, 60/120fps native performance, and Maestro/RNTL testing.",
+  "domains": ["core", "frontend"],
+  "rules": ["rules/AGENTS.md"],
+  "skills": [
+    "core-feature-architecture",
+    "core-typescript-zod",
+    "fe-react-patterns",
+    "fe-expo-offline-native",
+    "fe-tanstack-zustand-auth",
+    "fe-tailwind-shadcn-base",
+    "fe-testing-tdd",
+    "fe-perf-security",
+    "fe-design-system",
+    "fe-motion-interactions",
+    "fe-onboarding-forms-auth"
+  ],
+  "agents": [
+    "taaruu-architect",
+    "taaruu-reviewer",
+    "taaruu-tester",
+    "taaruu-perf-a11y",
+    "taaruu-designer",
+    "taaruu-ux-critic"
+  ],
+  "hooks": [
+    "scripts/hooks/session-context.mjs",
+    "scripts/hooks/pre-command-guard.mjs",
+    "scripts/hooks/frontend-guard.mjs"
+  ]
+}
