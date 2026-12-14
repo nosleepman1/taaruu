@@ -1,0 +1,23 @@
+name: Self-Hosted CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  local-machine-ci:
+    name: Full 6-Gate Suite (Self-Hosted)
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Node.js runtime (>= 20)
+        run: node -v
+
+      - name: Run full 6-gate Taaruu CI suite
+        run: npm run ci

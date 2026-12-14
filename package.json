@@ -4,6 +4,14 @@
   "description": "Modular, cross-harness AI agent, skills, rules, hooks, and scaffolding suite for React, Next.js, Expo, Tailwind, and shadcn/ui.",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://github.com/nosleepman1/taaruu#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nosleepman1/taaruu.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nosleepman1/taaruu/issues"
+  },
   "engines": {
     "node": ">=20.0.0"
   },
@@ -12,7 +20,11 @@
   },
   "scripts": {
     "validate": "node scripts/cli.mjs validate",
+    "audit": "node scripts/cli.mjs audit",
     "test": "node --test tests/*.test.mjs",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-functions=80 tests/*.test.mjs",
+    "ci": "node scripts/ci-local.mjs",
+    "ci:install-hook": "node scripts/setup-local-hooks.mjs",
     "list": "node scripts/cli.mjs list",
     "detect": "node scripts/cli.mjs detect"
   },

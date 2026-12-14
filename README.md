@@ -1,8 +1,10 @@
 # Taaruu
 
-> **Modular, cross-harness AI Engineering & Design Craft Suite** for **React**, **Next.js App Router**, **Expo / React Native**, **Tailwind CSS**, and **shadcn/ui** — built for **Antigravity** and **Claude Code**.
+[![CI](https://github.com/nosleepman1/taaruu/actions/workflows/ci.yml/badge.svg)](https://github.com/nosleepman1/taaruu/actions/workflows/ci.yml)
 
-*(International documentation: multi-language README translations coming soon.)*
+**English** | [Français](./docs/i18n/README.fr.md)
+
+> **Modular, cross-harness AI Engineering & Design Craft Suite** for **React**, **Next.js App Router**, **Expo / React Native**, **Tailwind CSS**, and **shadcn/ui** — built for **Antigravity** and **Claude Code**.
 
 ---
 
@@ -73,26 +75,39 @@ taaruu/
 
 ## Quickstart
 
-### 1. Validate & Explore Locally
+### 1. Validate, Audit & Run Full Self-Hosted CI
 ```bash
-npm run validate
-npm test
-npm run list
+# Run all 6 CI gates locally (validate, syntax check, zero-any/anti-slop audit, >=80% coverage tests, CLI smoke, hook contracts)
+npm run ci
+
+# Enforce the 6-gate CI automatically before every git push
+npm run ci:install-hook
 ```
 
-### 2. Detect Stack & Install Into Any Project
+See [Self-Hosted & Local CI Guide](./docs/SELF_HOSTED_CI.md) to attach your machine as a free GitHub `self-hosted` runner.
+
+### 2. Global Installation (Antigravity + Claude Code + CLI)
+```bash
+# Link the global `taaruu` CLI from this repository
+npm link
+
+# Install Taaruu globally into ~/.gemini/config/plugins/taaruu and ~/.claude/
+taaruu install-global
+```
+
+### 3. Detect Stack & Install Into Any Project
 ```bash
 # Auto-detects stack and installs into both .agents/plugins/taaruu (Antigravity) and .claude/ (Claude Code)
-node scripts/cli.mjs init --dest /path/to/your-app
+taaruu init --dest /path/to/your-app
 
 # Preview without writing files
-node scripts/cli.mjs init --dest /path/to/your-app --dry-run
+taaruu init --dest /path/to/your-app --dry-run
 ```
 
-### 3. Scaffold Modular Architecture (Non-Destructive)
+### 4. Scaffold Modular Architecture (Non-Destructive)
 ```bash
-node scripts/cli.mjs scaffold base --stack nextjs --dest /path/to/your-app
-node scripts/cli.mjs scaffold feature invoices --stack nextjs --dest /path/to/your-app
+taaruu scaffold base --stack nextjs --dest /path/to/your-app
+taaruu scaffold feature invoices --stack nextjs --dest /path/to/your-app
 ```
 
 ---

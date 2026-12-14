@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { detectProjectStack } from './lib/detect.mjs';
-import { installProfile } from './lib/install.mjs';
+import { auditRepository } from './lib/audit.mjs';
+import { installGlobal, installProfile } from './lib/install.mjs';
 import { scaffoldBase, scaffoldDomain, scaffoldFeature } from './lib/scaffold.mjs';
 import { validateRepository } from './lib/validate.mjs';
 
@@ -35,9 +37,11 @@ function printHelp() {
 
 Usage:
   taaruu validate
+  taaruu audit
   taaruu list
   taaruu detect [dir]
   taaruu init [--profile <id>] [--target antigravity|claude|both] [--dest <dir>] [--dry-run]
+  taaruu install-global [--profile <id>] [--target antigravity|claude|both] [--dry-run]
   taaruu scaffold base [--stack react|nextjs|expo] [--dest <dir>] [--force] [--dry-run]
   taaruu scaffold feature <name> [--stack react|nextjs|expo] [--dest <dir>] [--force] [--dry-run]
   taaruu scaffold domain <name>
@@ -67,6 +71,17 @@ function handleValidate() {
   console.log(`Validation passed: ${s.skills} skills, ${s.agents} agents, ${s.profiles} profiles, ${s.hooks} hooks, ${s.templates} templates (rules/AGENTS.md: ${s.rulesBytes} bytes).`);
 }
 
+function handleAudit() {
+  const result = auditRepository(ROOT_DIR);
+  if (!result.ok) {
+    console.error('Audit failed:\n' + result.errors.map((e) => `  - ${e}`).join('\n'));
+    process.exitCode = 1;
+    return;
+  }
+  const s = result.stats;
+  console.log(`Audit passed: ${s.scriptsChecked} scripts, ${s.templatesChecked} strict templates, ${s.filesScanned} files scanned (0 errors).`);
+}
+
 function handleDetect(targetDir) {
   const resolved = path.resolve(process.cwd(), targetDir ?? '.');
   const report = detectProjectStack(resolved);
@@ -82,6 +97,16 @@ function handleInit(flags) {
 
   const installed = installProfile({ rootDir: ROOT_DIR, profileId, target, destDir, dryRun });
   console.log(JSON.stringify({ installed, detected }, null, 2));
+}
+
+function handleInstallGlobal(flags) {
+  const profileId = String(flags.profile ?? 'frontend-all');
+  const target = String(flags.target ?? 'both');
+  const dryRun = Boolean(flags['dry-run']);
+  const homeDir = os.homedir();
+
+  const installed = installGlobal({ rootDir: ROOT_DIR, homeDir, profileId, target, dryRun });
+  console.log(JSON.stringify(installed, null, 2));
 }
 
 function handleScaffold(subcommand, nameArg, flags) {
@@ -122,9 +147,11 @@ function main() {
     return;
   }
   if (command === 'validate') return handleValidate();
+  if (command === 'audit') return handleAudit();
   if (command === 'list') return handleList();
   if (command === 'detect') return handleDetect(sub);
   if (command === 'init') return handleInit(flags);
+  if (command === 'install-global') return handleInstallGlobal(flags);
   if (command === 'scaffold') return handleScaffold(sub, third, flags);
 
   throw new Error(`Unknown command "${command}". Run "taaruu help" for usage.`);

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { installProfile } from '../scripts/lib/install.mjs';
+import { installGlobal, installProfile } from '../scripts/lib/install.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -50,5 +50,44 @@ test('installProfile installs standalone Antigravity & Claude Code bundles and S
     assert.match(parsed.injectSteps[0].systemMessage.systemMessage, /nextjs/);
   } finally {
     fs.rmSync(dest, { recursive: true, force: true });
+  }
+});
+
+test('installGlobal safely installs Antigravity plugin and Claude skills/agents/rule without overwriting existing ECC files', () => {
+  const fakeHome = fs.mkdtempSync(path.join(os.tmpdir(), 'taaruu-home-'));
+  const targetRepo = fs.mkdtempSync(path.join(os.tmpdir(), 'taaruu-repo-'));
+  try {
+    const claudeDir = path.join(fakeHome, '.claude');
+    fs.mkdirSync(claudeDir, { recursive: true });
+    fs.writeFileSync(path.join(claudeDir, 'AGENTS.md'), '# Existing ECC Rules\n', 'utf8');
+    fs.writeFileSync(path.join(claudeDir, 'settings.json'), '{"theme":"dark"}\n', 'utf8');
+    fs.writeFileSync(path.join(targetRepo, 'package.json'), JSON.stringify({ dependencies: { expo: '52.0.0', react: '18.3.1' } }), 'utf8');
+
+    const res = installGlobal({ rootDir: ROOT_DIR, homeDir: fakeHome, profileId: 'frontend-all', target: 'both' });
+    assert.ok(res.filesCount > 20);
+
+    // Existing Claude config untouched
+    assert.equal(fs.readFileSync(path.join(claudeDir, 'AGENTS.md'), 'utf8'), '# Existing ECC Rules\n');
+    assert.equal(fs.readFileSync(path.join(claudeDir, 'settings.json'), 'utf8'), '{"theme":"dark"}\n');
+
+    // Taaruu Claude artifacts installed
+    assert.equal(fs.existsSync(path.join(claudeDir, 'rules', 'taaruu.md')), true);
+    assert.equal(fs.existsSync(path.join(claudeDir, 'skills', 'fe-design-system', 'SKILL.md')), true);
+    assert.equal(fs.existsSync(path.join(claudeDir, 'agents', 'taaruu-ux-critic.md')), true);
+
+    // Antigravity global plugin installed & standalone hook works
+    const agyPluginRoot = path.join(fakeHome, '.gemini', 'config', 'plugins', 'taaruu');
+    assert.equal(fs.existsSync(path.join(agyPluginRoot, 'plugin.json')), true);
+    assert.equal(fs.existsSync(path.join(agyPluginRoot, 'hooks.json')), true);
+    const stdout = execFileSync(process.execPath, ['./scripts/hooks/session-context.mjs'], {
+      cwd: agyPluginRoot,
+      input: JSON.stringify({ cwd: targetRepo }),
+      encoding: 'utf8',
+    });
+    const parsed = JSON.parse(stdout);
+    assert.match(parsed.injectSteps[0].systemMessage.systemMessage, /expo/);
+  } finally {
+    fs.rmSync(fakeHome, { recursive: true, force: true });
+    fs.rmSync(targetRepo, { recursive: true, force: true });
   }
 });
