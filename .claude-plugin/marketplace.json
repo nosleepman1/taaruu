@@ -1,0 +1,49 @@
+{
+  "name": "taaruu",
+  "owner": {
+    "name": "Abdallah Diouf",
+    "email": "abdallahdiouf.dev@gmail.com"
+  },
+  "metadata": {
+    "description": "Modular AI Engineering & Design Craft suite for React, Next.js App Router, Expo/React Native, Tailwind CSS, and shadcn/ui."
+  },
+  "plugins": [
+    {
+      "name": "taaruu",
+      "source": "./",
+      "description": "Production-grade rules, 12 progressive skills, 6 specialized agents, bilingual safety/anti-slop hooks, and Feature-Sliced scaffolds for React, Next.js, Expo, Tailwind, and shadcn/ui.",
+      "version": "1.2.0",
+      "author": {
+        "name": "Abdallah Diouf",
+        "email": "abdallahdiouf.dev@gmail.com"
+      },
+      "homepage": "https://taaruu.abdallahdiouf.xyz",
+      "repository": "https://github.com/nosleepman1/taaruu",
+      "license": "MIT",
+      "keywords": [
+        "frontend",
+        "design-engineering",
+        "react",
+        "nextjs",
+        "expo",
+        "tailwind",
+        "shadcn",
+        "tanstack-query",
+        "zustand",
+        "zod"
+      ],
+      "category": "workflow",
+      "tags": [
+        "frontend",
+        "design-system",
+        "react",
+        "nextjs",
+        "expo",
+        "agents",
+        "skills",
+        "hooks"
+      ],
+      "strict": false
+    }
+  ]
+}

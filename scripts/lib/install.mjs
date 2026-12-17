@@ -66,10 +66,24 @@ function installClaudeBundle(rootDir, destDir, profile, dryRun, operations) {
   copySkillsAndAgents(rootDir, claudeRoot, profile, dryRun, operations);
 }
 
-function validateTarget(target) {
-  if (!['antigravity', 'claude', 'both'].includes(target)) {
-    throw new Error(`Invalid target "${target}". Expected antigravity, claude, or both.`);
+function validateTarget(target, allowAuto = false) {
+  const allowed = allowAuto ? ['auto', 'antigravity', 'claude', 'both'] : ['antigravity', 'claude', 'both'];
+  if (!allowed.includes(target)) {
+    throw new Error(`Invalid target "${target}". Expected ${allowed.join(', ')}.`);
   }
+}
+
+/**
+ * Detect globally installed agent harnesses (Antigravity and/or Claude Code).
+ */
+export function detectInstalledHarnesses(homeDir) {
+  const antigravity = fs.existsSync(path.join(homeDir, '.gemini'));
+  const claude = fs.existsSync(path.join(homeDir, '.claude'));
+  const targets = [];
+  if (antigravity) targets.push('antigravity');
+  if (claude) targets.push('claude');
+  if (targets.length === 0) targets.push('antigravity', 'claude');
+  return { antigravity, claude, targets };
 }
 
 /**
@@ -102,18 +116,25 @@ export function installProfile({ rootDir, profileId, target = 'both', destDir, d
 /**
  * Safely install Taaruu globally without overwriting existing AGENTS.md, CLAUDE.md, or settings.json.
  */
-export function installGlobal({ rootDir, homeDir, profileId = 'frontend-all', target = 'both', dryRun = false }) {
+export function installGlobal({ rootDir, homeDir, profileId = 'frontend-all', target = 'auto', dryRun = false }) {
   if (!homeDir) throw new Error('Home directory (homeDir) is required');
-  validateTarget(target);
+  validateTarget(target, true);
+
+  const detectedHarnesses = detectInstalledHarnesses(homeDir);
+  const resolvedTargets = target === 'auto'
+    ? detectedHarnesses.targets
+    : target === 'both'
+      ? ['antigravity', 'claude']
+      : [target];
 
   const profile = loadProfile(rootDir, profileId);
   const operations = [];
 
-  if (target === 'antigravity' || target === 'both') {
+  if (resolvedTargets.includes('antigravity')) {
     const agyPluginRoot = path.join(homeDir, '.gemini', 'config', 'plugins', 'taaruu');
     installAntigravityBundleAt(rootDir, agyPluginRoot, profile, dryRun, operations);
   }
-  if (target === 'claude' || target === 'both') {
+  if (resolvedTargets.includes('claude')) {
     const claudeRoot = path.join(homeDir, '.claude');
     copyRecursive(path.join(rootDir, 'rules', 'AGENTS.md'), path.join(claudeRoot, 'rules', 'taaruu.md'), dryRun, operations);
     copyRecursive(path.join(rootDir, 'hooks', 'claude-hooks.json'), path.join(claudeRoot, 'hooks', 'taaruu-claude-hooks.json'), dryRun, operations);
@@ -123,6 +144,8 @@ export function installGlobal({ rootDir, homeDir, profileId = 'frontend-all', ta
   return {
     profileId: profile.id,
     target,
+    resolvedTargets,
+    detectedHarnesses,
     homeDir,
     dryRun,
     filesCount: operations.length,

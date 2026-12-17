@@ -35,6 +35,7 @@ function validateManifests(rootDir, errors) {
   const pkg = readJson(path.join(rootDir, 'package.json'), errors, 'package.json');
   const plugin = readJson(path.join(rootDir, 'plugin.json'), errors, 'plugin.json');
   const claudePlugin = readJson(path.join(rootDir, '.claude-plugin', 'plugin.json'), errors, '.claude-plugin/plugin.json');
+  const marketplace = readJson(path.join(rootDir, '.claude-plugin', 'marketplace.json'), errors, '.claude-plugin/marketplace.json');
   const hooks = readJson(path.join(rootDir, 'hooks.json'), errors, 'hooks.json');
   const claudeHooks = readJson(path.join(rootDir, 'hooks', 'claude-hooks.json'), errors, 'hooks/claude-hooks.json');
   const registry = readJson(path.join(rootDir, 'registry.json'), errors, 'registry.json');
@@ -42,9 +43,23 @@ function validateManifests(rootDir, errors) {
   if (pkg && !pkg.name) errors.push('package.json missing "name"');
   if (plugin && !plugin.name) errors.push('plugin.json missing "name"');
   if (claudePlugin && !claudePlugin.name) errors.push('.claude-plugin/plugin.json missing "name"');
+  if (marketplace) validateMarketplace(marketplace, errors);
   if (hooks) validateHooks(rootDir, hooks, errors);
   if (claudeHooks) validateClaudeHooks(rootDir, claudeHooks, errors);
   return registry;
+}
+
+function validateMarketplace(marketplace, errors) {
+  if (!marketplace.name) errors.push('.claude-plugin/marketplace.json missing "name"');
+  if (!Array.isArray(marketplace.plugins) || marketplace.plugins.length === 0) {
+    errors.push('.claude-plugin/marketplace.json must define a non-empty "plugins" array');
+    return;
+  }
+  for (const entry of marketplace.plugins) {
+    if (!entry.name || !entry.source) {
+      errors.push('.claude-plugin/marketplace.json plugin entries require "name" and "source"');
+    }
+  }
 }
 
 function validateClaudeHooks(rootDir, claudeHooks, errors) {

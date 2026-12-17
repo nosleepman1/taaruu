@@ -43,7 +43,7 @@ Usage:
   taaruu detect [dir]
   taaruu doctor [dir] [--json]
   taaruu init [--profile <id>] [--target antigravity|claude|both] [--dest <dir>] [--dry-run]
-  taaruu install-global [--profile <id>] [--target antigravity|claude|both] [--dry-run]
+  taaruu install-global [--profile <id>] [--target auto|antigravity|claude|both] [--dry-run]
   taaruu uninstall-global [--target antigravity|claude|both] [--dry-run]
   taaruu scaffold base [--stack react|nextjs|expo] [--dest <dir>] [--force] [--dry-run]
   taaruu scaffold ui [--stack react|nextjs|expo] [--dest <dir>] [--force] [--dry-run]
@@ -105,7 +105,7 @@ function handleInit(flags) {
 
 function handleInstallGlobal(flags) {
   const profileId = String(flags.profile ?? 'frontend-all');
-  const target = String(flags.target ?? 'both');
+  const target = String(flags.target ?? 'auto');
   const dryRun = Boolean(flags['dry-run']);
   const homeDir = os.homedir();
 
