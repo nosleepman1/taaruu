@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { installGlobal, installProfile, uninstallGlobal } from '../scripts/lib/install.mjs';
+import { detectInstalledHarnesses, installGlobal, installProfile, uninstallGlobal } from '../scripts/lib/install.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -102,5 +102,34 @@ test('installGlobal safely installs Antigravity plugin and Claude skills/agents/
   } finally {
     fs.rmSync(fakeHome, { recursive: true, force: true });
     fs.rmSync(targetRepo, { recursive: true, force: true });
+  }
+});
+
+test('installGlobal with target="auto" detects Antigravity-only, Claude-only, and empty fallback', () => {
+  const agyOnlyHome = fs.mkdtempSync(path.join(os.tmpdir(), 'taaruu-agy-'));
+  const claudeOnlyHome = fs.mkdtempSync(path.join(os.tmpdir(), 'taaruu-cl-'));
+  const emptyHome = fs.mkdtempSync(path.join(os.tmpdir(), 'taaruu-none-'));
+  try {
+    fs.mkdirSync(path.join(agyOnlyHome, '.gemini'), { recursive: true });
+    assert.deepEqual(detectInstalledHarnesses(agyOnlyHome).targets, ['antigravity']);
+    const agyRes = installGlobal({ rootDir: ROOT_DIR, homeDir: agyOnlyHome, target: 'auto' });
+    assert.deepEqual(agyRes.resolvedTargets, ['antigravity']);
+    assert.equal(fs.existsSync(path.join(agyOnlyHome, '.gemini', 'config', 'plugins', 'taaruu', 'plugin.json')), true);
+    assert.equal(fs.existsSync(path.join(agyOnlyHome, '.claude')), false);
+
+    fs.mkdirSync(path.join(claudeOnlyHome, '.claude'), { recursive: true });
+    assert.deepEqual(detectInstalledHarnesses(claudeOnlyHome).targets, ['claude']);
+    const claudeRes = installGlobal({ rootDir: ROOT_DIR, homeDir: claudeOnlyHome, target: 'auto' });
+    assert.deepEqual(claudeRes.resolvedTargets, ['claude']);
+    assert.equal(fs.existsSync(path.join(claudeOnlyHome, '.claude', 'rules', 'taaruu.md')), true);
+    assert.equal(fs.existsSync(path.join(claudeOnlyHome, '.gemini')), false);
+
+    assert.deepEqual(detectInstalledHarnesses(emptyHome).targets, ['antigravity', 'claude']);
+    const fallbackRes = installGlobal({ rootDir: ROOT_DIR, homeDir: emptyHome, target: 'auto', dryRun: true });
+    assert.deepEqual(fallbackRes.resolvedTargets, ['antigravity', 'claude']);
+  } finally {
+    fs.rmSync(agyOnlyHome, { recursive: true, force: true });
+    fs.rmSync(claudeOnlyHome, { recursive: true, force: true });
+    fs.rmSync(emptyHome, { recursive: true, force: true });
   }
 });

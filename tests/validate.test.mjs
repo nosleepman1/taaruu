@@ -48,12 +48,16 @@ test('validateRepository detects broken links, mismatched names, oversized rules
     prof.skills.push('non-existent-skill');
     fs.writeFileSync(profPath, JSON.stringify(prof, null, 2), 'utf8');
 
+    // 4. Invalid marketplace.json
+    fs.writeFileSync(path.join(tmp, '.claude-plugin', 'marketplace.json'), '{"name":"","plugins":[]}', 'utf8');
+
     const result = validateRepository(tmp);
     assert.equal(result.ok, false);
     assert.ok(result.errors.some((e) => e.includes('must match folder name')));
     assert.ok(result.errors.some((e) => e.includes('broken relative link')));
     assert.ok(result.errors.some((e) => e.includes('exceeds 24,000 byte limit')));
     assert.ok(result.errors.some((e) => e.includes('unknown skill "non-existent-skill"')));
+    assert.ok(result.errors.some((e) => e.includes('marketplace.json')));
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
