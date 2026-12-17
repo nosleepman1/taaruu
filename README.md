@@ -93,10 +93,16 @@ npm link
 
 # Install Taaruu globally into ~/.gemini/config/plugins/taaruu and ~/.claude/
 taaruu install-global
+
+# Cleanly remove only Taaruu global files (preserves existing ECC files)
+taaruu uninstall-global
 ```
 
-### 3. Detect Stack & Install Into Any Project
+### 3. Diagnose, Detect Stack & Install Into Any Project
 ```bash
+# Score any React / Next.js / Expo project (0-100) for architecture, security & anti-slop craft
+taaruu doctor /path/to/your-app
+
 # Auto-detects stack and installs into both .agents/plugins/taaruu (Antigravity) and .claude/ (Claude Code)
 taaruu init --dest /path/to/your-app
 
@@ -120,6 +126,9 @@ taaruu scaffold feature invoices --stack nextjs --dest /path/to/your-app
 
 ---
 
-## License
+## Contributing, Security & License
 
-[MIT](./LICENSE)
+- [Contributing Guide](./CONTRIBUTING.md)
+- [Security Policy](./SECURITY.md)
+- [Changelog](./CHANGELOG.md)
+- [MIT License](./LICENSE)

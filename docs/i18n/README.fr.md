@@ -45,10 +45,15 @@ La plupart des configurations IA injectent d'énormes prompts dans le contexte e
 ```bash
 npm link
 taaruu install-global
+# Désinstallation propre (sans toucher aux fichiers ECC existants) :
+taaruu uninstall-global
 ```
 
-### 2. Installation ciblée dans un projet
+### 2. Audit de projet (`doctor`) & Installation ciblée
 ```bash
+# Note n'importe quel projet React / Next.js / Expo sur 100 (architecture, sécu, anti-slop)
+taaruu doctor /chemin/vers/ton-app
+
 taaruu init --dest /chemin/vers/ton-app
 taaruu init --dest /chemin/vers/ton-app --dry-run
 ```
@@ -77,6 +82,6 @@ Voir le guide [Self-Hosted CI](../SELF_HOSTED_CI.md).
 - **Domaine Backend (NestJS)** : `taaruu scaffold domain backend` (modules NestJS, Prisma/Drizzle, guards hybrides Cookie `HttpOnly` + Bearer Expo, sync Zod/OpenAPI).
 - **Traductions supplémentaires** sous `docs/i18n/`.
 
-## Licence
+## Contribution, Sécurité & Licence
 
-[MIT](../../LICENSE)
+- [Guide de contribution](../../CONTRIBUTING.md) | [Sécurité](../../SECURITY.md) | [Changelog](../../CHANGELOG.md) | [MIT](../../LICENSE)
