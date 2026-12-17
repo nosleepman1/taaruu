@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-label="Taaruu Logo">
+  <rect width="256" height="256" rx="48" fill="#0A0A0C" />
+  <!-- Left architectural ribbon -->
+  <path d="M56 76H104L122 94V192L100 170V100H78L56 76Z" fill="#F5F5F7" />
+  <!-- Right mirrored architectural ribbon -->
+  <path d="M200 76H152L134 94V192L156 170V100H178L200 76Z" fill="#F5F5F7" />
+  <!-- Champagne-gold top-center keystone facet -->
+  <path d="M114 76H142L128 92L114 76Z" fill="#E5C07B" />
+</svg>
