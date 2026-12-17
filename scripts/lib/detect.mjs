@@ -1,9 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+function stripJsonComments(raw) {
+  const withoutComments = raw.replace(
+    /"(?:\\.|[^"\\])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
+    (token) => (token.startsWith('"') ? token : ''),
+  );
+  return withoutComments.replace(/,\s*([}\]])/g, '$1');
+}
+
 function readJsonSafe(filePath) {
   try {
-    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    const raw = fs.readFileSync(filePath, 'utf8');
+    return JSON.parse(stripJsonComments(raw));
   } catch {
     return null;
   }
@@ -63,6 +72,15 @@ function buildDiagnostics(projectDir, detected) {
   if (detected.isFrontend && !fs.existsSync(path.join(projectDir, 'src', 'shared', 'api', 'http-client.ts'))) {
     diagnostics.push('Missing typed single-flight HTTP client: src/shared/api/http-client.ts');
   }
+  if (detected.libraries.includes('react-icons')) {
+    diagnostics.push('Replace react-icons with lucide-react or @phosphor-icons/react for stroke consistency and Expo parity');
+  }
+  if (detected.frameworks.includes('expo') && !detected.libraries.includes('expo-secure-store')) {
+    diagnostics.push('Expo app missing expo-secure-store for encrypted auth token storage');
+  }
+  if (detected.frameworks.includes('expo') && !detected.libraries.includes('react-native-reanimated')) {
+    diagnostics.push('Expo app missing react-native-reanimated for UI-thread 60/120fps animations');
+  }
   return diagnostics;
 }
 
@@ -116,7 +134,23 @@ export function detectProjectStack(projectDir) {
     styling.push('shadcn');
   }
 
-  for (const lib of ['@tanstack/react-query', 'zustand', 'zod', 'react-hook-form', '@shopify/flash-list', 'react-native-mmkv']) {
+  const trackedLibraries = [
+    '@tanstack/react-query',
+    'zustand',
+    'zod',
+    'react-hook-form',
+    '@shopify/flash-list',
+    'react-native-mmkv',
+    'lucide-react',
+    '@phosphor-icons/react',
+    'react-icons',
+    'motion',
+    'framer-motion',
+    'react-native-reanimated',
+    'expo-secure-store',
+    'next-intl',
+  ];
+  for (const lib of trackedLibraries) {
     if (deps.has(lib)) libraries.push(lib);
   }
 
