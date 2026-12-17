@@ -34,7 +34,10 @@ test('CLI commands execute cleanly end-to-end across help, list, validate, audit
     assert.equal(dryGlobal.dryRun, true);
 
     const baseRes = JSON.parse(runCli(['scaffold', 'base', '--stack', 'nextjs', '--dest', tmp]));
-    assert.equal(baseRes.written.length, 6);
+    assert.equal(baseRes.written.length, 7);
+
+    const uiRes = JSON.parse(runCli(['scaffold', 'ui', '--stack', 'nextjs', '--dest', tmp]));
+    assert.equal(uiRes.written.length, 5);
 
     const featRes = JSON.parse(runCli(['scaffold', 'feature', 'orders', '--stack', 'nextjs', '--dest', tmp]));
     assert.equal(featRes.written.length, 7);

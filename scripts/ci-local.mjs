@@ -61,6 +61,34 @@ function gateTestsWithCoverage() {
   return summaryLines.join(' | ').trim() || 'Tests + >=80% coverage passed';
 }
 
+function verifyLocalImports(projectDir) {
+  const srcDir = path.join(projectDir, 'src');
+  const queue = [srcDir];
+  const importRe = /import\s+(?:type\s+)?(?:\{[^}]+\}|[A-Za-z0-9_$]+)\s+from\s+['"]([^'"]+)['"]/g;
+
+  while (queue.length > 0) {
+    const dir = queue.pop();
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) { queue.push(full); continue; }
+      if (!entry.name.endsWith('.ts') && !entry.name.endsWith('.tsx')) continue;
+      const content = fs.readFileSync(full, 'utf8');
+      let match = importRe.exec(content);
+      while (match !== null) {
+        const spec = match[1];
+        if (spec.startsWith('./') || spec.startsWith('../') || spec.startsWith('@/')) {
+          const base = spec.startsWith('@/') ? path.join(srcDir, spec.slice(2)) : path.resolve(path.dirname(full), spec);
+          if (!fs.existsSync(`${base}.ts`) && !fs.existsSync(`${base}.tsx`) && !fs.existsSync(path.join(base, 'index.ts'))) {
+            throw new Error(`Broken scaffold import "${spec}" in ${path.relative(projectDir, full)}`);
+          }
+        }
+        match = importRe.exec(content);
+      }
+      importRe.lastIndex = 0;
+    }
+  }
+}
+
 function gateCliSmokeMatrix() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'taaruu-ci-cli-'));
   try {
@@ -72,10 +100,12 @@ function gateCliSmokeMatrix() {
       const stackDir = path.join(tmp, stack);
       const baseRes = JSON.parse(runNode(['scripts/cli.mjs', 'scaffold', 'base', '--stack', stack, '--dest', stackDir]));
       if (!baseRes.written.length) throw new Error(`scaffold base produced 0 files for ${stack}`);
+      runNode(['scripts/cli.mjs', 'scaffold', 'ui', '--stack', stack, '--dest', stackDir]);
+      const featRes = JSON.parse(runNode(['scripts/cli.mjs', 'scaffold', 'feature', 'billing', '--stack', stack, '--dest', stackDir]));
+      if (featRes.written.length !== 7) throw new Error(`scaffold feature billing did not write 7 files for ${stack}`);
+      verifyLocalImports(stackDir);
     }
-    const featRes = JSON.parse(runNode(['scripts/cli.mjs', 'scaffold', 'feature', 'billing', '--stack', 'nextjs', '--dest', path.join(tmp, 'nextjs')]));
-    if (featRes.written.length !== 7) throw new Error('scaffold feature billing did not write 7 files');
-    return 'All CLI commands & 3-stack scaffolds passed';
+    return 'All CLI commands, 3-stack scaffolds & import integrity passed';
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
