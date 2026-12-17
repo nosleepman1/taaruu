@@ -67,6 +67,36 @@ test('detectProjectStack detects monorepo with Next.js + Expo as frontend-all', 
   }
 });
 
+test('detectProjectStack parses JSONC tsconfig with comments and trailing commas, and flags react-icons', () => {
+  const dir = makeTempDir('taaruu-jsonc-');
+  try {
+    writeJson(path.join(dir, 'package.json'), {
+      dependencies: { react: '19.0.0', vite: '6.0.0', 'react-icons': '5.0.0' },
+    });
+    fs.writeFileSync(
+      path.join(dir, 'tsconfig.json'),
+      `{
+        // TypeScript compiler config with URL string https://example.com
+        /* block comment */
+        "compilerOptions": {
+          "strict": true,
+          "noUncheckedIndexedAccess": false,
+        },
+      }`,
+      'utf8',
+    );
+
+    const report = detectProjectStack(dir);
+    assert.equal(report.recommendedProfile, 'frontend-react');
+    assert.ok(report.libraries.includes('react-icons'));
+    assert.ok(!report.diagnostics.some((d) => d.includes('"strict": true')));
+    assert.ok(report.diagnostics.some((d) => d.includes('noUncheckedIndexedAccess')));
+    assert.ok(report.diagnostics.some((d) => d.includes('Replace react-icons')));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('detectProjectStack returns isFrontend: false for non-frontend directory', () => {
   const dir = makeTempDir('taaruu-empty-');
   try {

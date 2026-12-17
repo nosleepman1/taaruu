@@ -33,6 +33,13 @@ test('CLI commands execute cleanly end-to-end across help, list, validate, audit
     const dryGlobal = JSON.parse(runCli(['install-global', '--dry-run']));
     assert.equal(dryGlobal.dryRun, true);
 
+    const dryUninstall = JSON.parse(runCli(['uninstall-global', '--dry-run']));
+    assert.equal(dryUninstall.dryRun, true);
+
+    const docReport = JSON.parse(runCli(['doctor', '.', '--json']));
+    assert.equal(typeof docReport.score, 'number');
+    assert.match(runCli(['doctor', '.']), /Taaruu Doctor/);
+
     const baseRes = JSON.parse(runCli(['scaffold', 'base', '--stack', 'nextjs', '--dest', tmp]));
     assert.equal(baseRes.written.length, 7);
 

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { installGlobal, installProfile } from '../scripts/lib/install.mjs';
+import { installGlobal, installProfile, uninstallGlobal } from '../scripts/lib/install.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -86,6 +86,19 @@ test('installGlobal safely installs Antigravity plugin and Claude skills/agents/
     });
     const parsed = JSON.parse(stdout);
     assert.match(parsed.injectSteps[0].systemMessage.systemMessage, /expo/);
+
+    // uninstallGlobal removes only Taaruu artifacts and leaves ECC files intact
+    const dryRm = uninstallGlobal({ rootDir: ROOT_DIR, homeDir: fakeHome, target: 'both', dryRun: true });
+    assert.ok(dryRm.removedCount > 10);
+    assert.equal(fs.existsSync(agyPluginRoot), true);
+
+    const realRm = uninstallGlobal({ rootDir: ROOT_DIR, homeDir: fakeHome, target: 'both' });
+    assert.ok(realRm.removedCount > 10);
+    assert.equal(fs.existsSync(agyPluginRoot), false);
+    assert.equal(fs.existsSync(path.join(claudeDir, 'rules', 'taaruu.md')), false);
+    assert.equal(fs.existsSync(path.join(claudeDir, 'agents', 'taaruu-ux-critic.md')), false);
+    assert.equal(fs.readFileSync(path.join(claudeDir, 'AGENTS.md'), 'utf8'), '# Existing ECC Rules\n');
+    assert.equal(fs.readFileSync(path.join(claudeDir, 'settings.json'), 'utf8'), '{"theme":"dark"}\n');
   } finally {
     fs.rmSync(fakeHome, { recursive: true, force: true });
     fs.rmSync(targetRepo, { recursive: true, force: true });
