@@ -1,8 +1,10 @@
 # Taaruu
 
+![Taaruu — AI Engineering & Design Craft Suite](./assets/taaruu-banner.jpg)
+
 [![CI](https://github.com/nosleepman1/taaruu/actions/workflows/ci.yml/badge.svg)](https://github.com/nosleepman1/taaruu/actions/workflows/ci.yml)
 
-**English** | [Français](./docs/i18n/README.fr.md)
+**English** | [Français](./docs/i18n/README.fr.md) | [Full Installation Guide](./docs/INSTALLATION.md)
 
 > **Modular, cross-harness AI Engineering & Design Craft Suite** for **React**, **Next.js App Router**, **Expo / React Native**, **Tailwind CSS**, and **shadcn/ui** — built for **Antigravity** and **Claude Code**.
 
@@ -94,9 +96,14 @@ npm link
 # Install Taaruu globally into ~/.gemini/config/plugins/taaruu and ~/.claude/
 taaruu install-global
 
+# Or run directly without cloning first:
+npx github:nosleepman1/taaruu init --dest .
+
 # Cleanly remove only Taaruu global files (preserves existing ECC files)
 taaruu uninstall-global
 ```
+
+Read the [Complete Installation & Usage Guide](./docs/INSTALLATION.md) for full details.
 
 ### 3. Diagnose, Detect Stack & Install Into Any Project
 ```bash

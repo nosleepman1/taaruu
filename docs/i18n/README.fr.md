@@ -1,8 +1,10 @@
 # Taaruu
 
+![Taaruu — Suite d'Ingénierie & Design Craft IA](../../assets/taaruu-banner.jpg)
+
 [![CI](https://github.com/nosleepman1/taaruu/actions/workflows/ci.yml/badge.svg)](https://github.com/nosleepman1/taaruu/actions/workflows/ci.yml)
 
-[English](../../README.md) | **Français**
+[English](../../README.md) | **Français** | [Guide d'installation complet](./INSTALLATION.fr.md)
 
 > **Suite modulaire multi-harness d'Ingénierie & de Design Craft IA** pour **React**, **Next.js App Router**, **Expo / React Native**, **Tailwind CSS** et **shadcn/ui** — conçue pour **Antigravity** et **Claude Code**.
 
@@ -45,9 +47,12 @@ La plupart des configurations IA injectent d'énormes prompts dans le contexte e
 ```bash
 npm link
 taaruu install-global
+# Ou directement sans cloner :
+npx github:nosleepman1/taaruu init --dest .
 # Désinstallation propre (sans toucher aux fichiers ECC existants) :
 taaruu uninstall-global
 ```
+Voir le [Guide d'installation complet](./INSTALLATION.fr.md).
 
 ### 2. Audit de projet (`doctor`) & Installation ciblée
 ```bash
