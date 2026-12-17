@@ -1,6 +1,6 @@
 import { z, type ZodType } from 'zod';
-import { webEnv } from './env.web';
-import { err, ok, statusToErrorCode, type AppError, type Result } from './result';
+import { webEnv } from '../lib/env';
+import { err, ok, statusToErrorCode, type AppError, type Result } from '../types/result';
 
 const NestErrorSchema = z.object({
   message: z.union([z.string(), z.array(z.string())]).optional(),

@@ -1,6 +1,6 @@
 import 'server-only';
 import { type ZodType } from 'zod';
-import { err, type AppError, type Result } from '../shared/result';
+import { err, type AppError, type Result } from '../types/result';
 
 export interface ActionContext {
   readonly userId: string;

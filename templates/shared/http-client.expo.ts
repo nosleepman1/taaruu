@@ -1,7 +1,7 @@
 import * as SecureStore from 'expo-secure-store';
 import { z, type ZodType } from 'zod';
-import { expoEnv } from './env.expo';
-import { err, ok, statusToErrorCode, type AppError, type Result } from './result';
+import { expoEnv } from '../lib/env';
+import { err, ok, statusToErrorCode, type AppError, type Result } from '../types/result';
 
 const ACCESS_KEY = 'taaruu_access_token';
 const REFRESH_KEY = 'taaruu_refresh_token';
@@ -68,7 +68,7 @@ async function refreshBearerToken(): Promise<string | null> {
   return refreshInFlight;
 }
 
-export async function mobileHttpRequest<T>(
+export async function httpRequest<T>(
   options: MobileRequestOptions<T>,
   allowRetry = true,
 ): Promise<Result<T, AppError>> {
@@ -88,7 +88,7 @@ export async function mobileHttpRequest<T>(
 
     if (res.status === 401 && allowRetry && !options.path.startsWith('/auth/')) {
       const nextToken = await refreshBearerToken();
-      if (nextToken) return mobileHttpRequest(options, false);
+      if (nextToken) return httpRequest(options, false);
       await clearAuthTokens();
       onUnauthorizedHandler?.();
       return err({ code: 'UNAUTHORIZED', message: 'Session expired', status: 401 });
@@ -107,3 +107,5 @@ export async function mobileHttpRequest<T>(
     return err({ code: 'NETWORK_ERROR', message: error instanceof Error ? error.message : 'Network error' });
   }
 }
+
+export const mobileHttpRequest = httpRequest;
