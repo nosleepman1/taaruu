@@ -36,13 +36,33 @@ function validateManifests(rootDir, errors) {
   const plugin = readJson(path.join(rootDir, 'plugin.json'), errors, 'plugin.json');
   const claudePlugin = readJson(path.join(rootDir, '.claude-plugin', 'plugin.json'), errors, '.claude-plugin/plugin.json');
   const hooks = readJson(path.join(rootDir, 'hooks.json'), errors, 'hooks.json');
+  const claudeHooks = readJson(path.join(rootDir, 'hooks', 'claude-hooks.json'), errors, 'hooks/claude-hooks.json');
   const registry = readJson(path.join(rootDir, 'registry.json'), errors, 'registry.json');
 
   if (pkg && !pkg.name) errors.push('package.json missing "name"');
   if (plugin && !plugin.name) errors.push('plugin.json missing "name"');
   if (claudePlugin && !claudePlugin.name) errors.push('.claude-plugin/plugin.json missing "name"');
   if (hooks) validateHooks(rootDir, hooks, errors);
+  if (claudeHooks) validateClaudeHooks(rootDir, claudeHooks, errors);
   return registry;
+}
+
+function validateClaudeHooks(rootDir, claudeHooks, errors) {
+  const hookMap = claudeHooks?.hooks;
+  if (!hookMap || typeof hookMap !== 'object') {
+    errors.push('hooks/claude-hooks.json missing top-level "hooks" object');
+    return;
+  }
+  for (const [eventName, groups] of Object.entries(hookMap)) {
+    for (const handler of (groups ?? []).flatMap((g) => g.hooks ?? [])) {
+      const scriptMatch = typeof handler.command === 'string' ? handler.command.match(/(\.\/[^\s"']+\.mjs)/) : null;
+      if (!scriptMatch) {
+        errors.push(`Claude hook "${eventName}" handler missing .mjs script command`);
+      } else if (!fs.existsSync(path.resolve(rootDir, scriptMatch[1]))) {
+        errors.push(`Claude hook "${eventName}" references missing script: ${scriptMatch[1]}`);
+      }
+    }
+  }
 }
 
 function validateHooks(rootDir, hooksConfig, errors) {

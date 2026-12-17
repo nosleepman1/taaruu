@@ -60,7 +60,7 @@ function installClaudeBundle(rootDir, destDir, profile, dryRun, operations) {
     profile: profile.id,
   }, dryRun, operations);
   copyRecursive(path.join(rootDir, 'rules', 'AGENTS.md'), path.join(claudeRoot, 'CLAUDE.md'), dryRun, operations);
-  copyRecursive(path.join(rootDir, 'hooks.json'), path.join(claudeRoot, 'hooks.json'), dryRun, operations);
+  copyRecursive(path.join(rootDir, 'hooks', 'claude-hooks.json'), path.join(claudeRoot, 'hooks', 'claude-hooks.json'), dryRun, operations);
   copyRecursive(path.join(rootDir, 'scripts', 'hooks'), path.join(claudeRoot, 'scripts', 'hooks'), dryRun, operations);
   copyRecursive(path.join(rootDir, 'scripts', 'lib', 'detect.mjs'), path.join(claudeRoot, 'scripts', 'lib', 'detect.mjs'), dryRun, operations);
   copySkillsAndAgents(rootDir, claudeRoot, profile, dryRun, operations);
@@ -116,6 +116,7 @@ export function installGlobal({ rootDir, homeDir, profileId = 'frontend-all', ta
   if (target === 'claude' || target === 'both') {
     const claudeRoot = path.join(homeDir, '.claude');
     copyRecursive(path.join(rootDir, 'rules', 'AGENTS.md'), path.join(claudeRoot, 'rules', 'taaruu.md'), dryRun, operations);
+    copyRecursive(path.join(rootDir, 'hooks', 'claude-hooks.json'), path.join(claudeRoot, 'hooks', 'taaruu-claude-hooks.json'), dryRun, operations);
     copySkillsAndAgents(rootDir, claudeRoot, profile, dryRun, operations);
   }
 
@@ -127,4 +128,40 @@ export function installGlobal({ rootDir, homeDir, profileId = 'frontend-all', ta
     filesCount: operations.length,
     files: operations,
   };
+}
+
+function removePathSafe(targetPath, dryRun, removed) {
+  if (!fs.existsSync(targetPath)) return;
+  removed.push(targetPath);
+  if (!dryRun) {
+    fs.rmSync(targetPath, { recursive: true, force: true });
+  }
+}
+
+/**
+ * Remove only Taaruu global files without touching pre-existing ECC files or settings.
+ */
+export function uninstallGlobal({ rootDir, homeDir, target = 'both', dryRun = false }) {
+  if (!homeDir) throw new Error('Home directory (homeDir) is required');
+  validateTarget(target);
+
+  const registry = JSON.parse(fs.readFileSync(path.join(rootDir, 'registry.json'), 'utf8'));
+  const removed = [];
+
+  if (target === 'antigravity' || target === 'both') {
+    removePathSafe(path.join(homeDir, '.gemini', 'config', 'plugins', 'taaruu'), dryRun, removed);
+  }
+  if (target === 'claude' || target === 'both') {
+    const claudeRoot = path.join(homeDir, '.claude');
+    removePathSafe(path.join(claudeRoot, 'rules', 'taaruu.md'), dryRun, removed);
+    removePathSafe(path.join(claudeRoot, 'hooks', 'taaruu-claude-hooks.json'), dryRun, removed);
+    for (const skill of registry.skills ?? []) {
+      removePathSafe(path.join(claudeRoot, 'skills', skill.id), dryRun, removed);
+    }
+    for (const agent of registry.agents ?? []) {
+      removePathSafe(path.join(claudeRoot, 'agents', `${agent.id}.md`), dryRun, removed);
+    }
+  }
+
+  return { target, homeDir, dryRun, removedCount: removed.length, removed };
 }

@@ -9,6 +9,10 @@ function readStdin() {
   }
 }
 
+function isClaudePayload(payload) {
+  return Boolean(payload?.hook_event_name || (payload?.session_id && !payload?.conversationId));
+}
+
 function main() {
   const raw = readStdin().trim();
   if (!raw) {
@@ -40,6 +44,18 @@ function main() {
   ]
     .filter(Boolean)
     .join('\n');
+
+  if (isClaudePayload(payload)) {
+    process.stdout.write(
+      `${JSON.stringify({
+        hookSpecificOutput: {
+          hookEventName: 'SessionStart',
+          additionalContext: summary,
+        },
+      })}\n`,
+    );
+    return;
+  }
 
   process.stdout.write(
     `${JSON.stringify({

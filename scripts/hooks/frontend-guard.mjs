@@ -14,8 +14,8 @@ const DENY_RULES = [
     reason: 'Taaruu Security Guard: Private credential cannot be exposed in NEXT_PUBLIC_* or EXPO_PUBLIC_* variables.',
   },
   {
-    regex: /\blocalStorage\.setItem\s*\(\s*['"][^'"]*(token|jwt|refresh|access_token)[^'"]*['"]/i,
-    reason: 'Taaruu Auth Guard: Never store auth/refresh tokens in localStorage (use HttpOnly cookies on Web or expo-secure-store on Mobile).',
+    regex: /\b(localStorage|sessionStorage)\.setItem\s*\(\s*['"][^'"]*(token|jwt|refresh|access_token)[^'"]*['"]/i,
+    reason: 'Taaruu Auth Guard: Never store auth/refresh tokens in browser Web Storage (use HttpOnly cookies on Web or expo-secure-store on Mobile).',
   },
 ];
 
@@ -36,7 +36,7 @@ const ASK_SECURITY_RULES = [
 
 const ASK_DESIGN_RULES = [
   {
-    regex: /[\u{1F680}\u{2728}\u{1F525}\u{26A1}\u{1F4A1}\u{1F389}]/u,
+    regex: /[\u{1F680}\u{2728}\u{1F525}\u{26A1}\u{1F4A1}\u{1F389}\u{1F3AF}\u{1F31F}\u{1F4AA}\u{2705}\u{274C}\u{1F4CA}\u{1F512}\u{1F48E}\u{1F3A8}\u{1F4F1}\u{1F4BB}\u{1F6E0}\u{1F449}\u{1F447}]/u,
     reason: 'Taaruu Anti-Slop Guard: Avoid raw emojis as UI icons; use Lucide or Phosphor vector icons instead.',
   },
   {
@@ -49,6 +49,13 @@ const ASK_DESIGN_RULES = [
   },
 ];
 
+const ASK_TS_RULES = [
+  {
+    regex: /:\s*any\b|\bas\s+any\b|<any>/,
+    reason: 'Taaruu Strict TS Guard: Avoid "any"; use "unknown" with Zod parsing or explicit type guards.',
+  },
+];
+
 function readStdin() {
   try {
     return fs.readFileSync(0, 'utf8');
@@ -57,12 +64,29 @@ function readStdin() {
   }
 }
 
-function isUiComponentTarget(args, inspectedText) {
-  const targetPath = String(args.Path ?? args.path ?? '');
-  if (targetPath) {
-    return /\.(tsx|jsx)$/i.test(targetPath);
+function emitDecision(isClaude, decision, reason) {
+  if (isClaude) {
+    process.stdout.write(
+      `${JSON.stringify({
+        hookSpecificOutput: {
+          hookEventName: 'PreToolUse',
+          permissionDecision: decision,
+          ...(reason ? { permissionDecisionReason: reason } : {}),
+        },
+      })}\n`,
+    );
+    return;
   }
+  process.stdout.write(`${JSON.stringify(reason ? { decision, reason } : { decision })}\n`);
+}
+
+function isUiComponentTarget(targetPath, inspectedText) {
+  if (targetPath) return /\.(tsx|jsx)$/i.test(targetPath);
   return /<[A-Za-z][A-Za-z0-9.]*|className=|from\s+['"]react-icons/.test(inspectedText);
+}
+
+function isTypeScriptTarget(targetPath) {
+  return Boolean(targetPath && /\.(ts|tsx)$/i.test(targetPath));
 }
 
 function main() {
@@ -80,35 +104,45 @@ function main() {
     return;
   }
 
-  const args = payload?.toolCall?.args ?? {};
-  const inspectedText = String(args.Content ?? args.Replacement ?? args.content ?? '');
+  const isClaude = Boolean(payload?.tool_input);
+  const args = payload?.toolCall?.args ?? payload?.tool_input ?? {};
+  const targetPath = String(args.Path ?? args.path ?? args.file_path ?? '');
+  const inspectedText = String(args.Content ?? args.Replacement ?? args.content ?? args.new_string ?? '');
   if (!inspectedText) {
-    process.stdout.write('{"decision":"allow"}\n');
+    emitDecision(isClaude, 'allow');
     return;
   }
 
   for (const rule of DENY_RULES) {
     if (rule.regex.test(inspectedText)) {
-      process.stdout.write(`${JSON.stringify({ decision: 'deny', reason: rule.reason })}\n`);
+      emitDecision(isClaude, 'deny', rule.reason);
       return;
     }
   }
   for (const rule of ASK_SECURITY_RULES) {
     if (rule.regex.test(inspectedText)) {
-      process.stdout.write(`${JSON.stringify({ decision: 'ask', reason: rule.reason })}\n`);
+      emitDecision(isClaude, 'ask', rule.reason);
       return;
     }
   }
-  if (isUiComponentTarget(args, inspectedText)) {
+  if (isUiComponentTarget(targetPath, inspectedText)) {
     for (const rule of ASK_DESIGN_RULES) {
       if (rule.regex.test(inspectedText)) {
-        process.stdout.write(`${JSON.stringify({ decision: 'ask', reason: rule.reason })}\n`);
+        emitDecision(isClaude, 'ask', rule.reason);
+        return;
+      }
+    }
+  }
+  if (isTypeScriptTarget(targetPath)) {
+    for (const rule of ASK_TS_RULES) {
+      if (rule.regex.test(inspectedText)) {
+        emitDecision(isClaude, 'ask', rule.reason);
         return;
       }
     }
   }
 
-  process.stdout.write('{"decision":"allow"}\n');
+  emitDecision(isClaude, 'allow');
 }
 
 try {

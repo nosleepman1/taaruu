@@ -4,12 +4,14 @@ const DENY_PATTERNS = [
   { regex: /\brm\s+-rf\s+(\/|~\/?|\\|\$HOME\b)/i, reason: 'Blocked catastrophic filesystem deletion command.' },
   { regex: /\bgit\s+push\b[^\n]*(--force|-f)\b[^\n]*\b(main|master)\b/i, reason: 'Blocked force-push to protected main/master branch.' },
   { regex: /\bformat\s+[a-z]:/i, reason: 'Blocked disk format command.' },
+  { regex: /\b(curl|wget)\b[^\n]*\|\s*(sh|bash|zsh)\b/i, reason: 'Blocked unverified remote pipe-to-shell command.' },
 ];
 
 const ASK_PATTERNS = [
   { regex: /\bgit\s+reset\s+--hard\b/i, reason: 'Confirm hard git reset (discards uncommitted work).' },
   { regex: /\bprisma\s+migrate\s+reset\b/i, reason: 'Confirm destructive database migration reset.' },
   { regex: /\beas\s+submit\b/i, reason: 'Confirm store submission (App Store / Google Play).' },
+  { regex: /\bgit\s+add\b[^\n]*\.env\b/i, reason: 'Confirm staging .env file (verify no secrets are tracked).' },
 ];
 
 function readStdin() {
@@ -18,6 +20,22 @@ function readStdin() {
   } catch {
     return '';
   }
+}
+
+function emitDecision(isClaude, decision, reason) {
+  if (isClaude) {
+    process.stdout.write(
+      `${JSON.stringify({
+        hookSpecificOutput: {
+          hookEventName: 'PreToolUse',
+          permissionDecision: decision,
+          ...(reason ? { permissionDecisionReason: reason } : {}),
+        },
+      })}\n`,
+    );
+    return;
+  }
+  process.stdout.write(`${JSON.stringify(reason ? { decision, reason } : { decision })}\n`);
 }
 
 function main() {
@@ -35,21 +53,28 @@ function main() {
     return;
   }
 
-  const command = String(payload?.toolCall?.args?.CommandLine ?? payload?.toolCall?.args?.command ?? '');
+  const isClaude = Boolean(payload?.tool_input);
+  const command = String(
+    payload?.toolCall?.args?.CommandLine ??
+      payload?.toolCall?.args?.command ??
+      payload?.tool_input?.command ??
+      '',
+  );
+
   for (const rule of DENY_PATTERNS) {
     if (rule.regex.test(command)) {
-      process.stdout.write(`${JSON.stringify({ decision: 'deny', reason: rule.reason })}\n`);
+      emitDecision(isClaude, 'deny', rule.reason);
       return;
     }
   }
   for (const rule of ASK_PATTERNS) {
     if (rule.regex.test(command)) {
-      process.stdout.write(`${JSON.stringify({ decision: 'ask', reason: rule.reason })}\n`);
+      emitDecision(isClaude, 'ask', rule.reason);
       return;
     }
   }
 
-  process.stdout.write('{"decision":"allow"}\n');
+  emitDecision(isClaude, 'allow');
 }
 
 try {
