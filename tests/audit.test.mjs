@@ -21,7 +21,7 @@ test('auditRepository passes with 0 errors on the real Taaruu repository', () =>
   const result = auditRepository(ROOT_DIR);
   assert.equal(result.ok, true, `Audit errors:\n${result.errors.join('\n')}`);
   assert.ok(result.stats.scriptsChecked >= 10);
-  assert.equal(result.stats.templatesChecked, 14);
+  assert.equal(result.stats.templatesChecked, 16);
 });
 
 test('auditRepository catches any types, transition-all, emojis, external deps, oversized files, and conflict markers', () => {

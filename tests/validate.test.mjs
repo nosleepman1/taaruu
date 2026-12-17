@@ -23,7 +23,7 @@ test('validateRepository passes cleanly on the real Taaruu repository', () => {
   assert.equal(result.stats.skills, 12);
   assert.equal(result.stats.agents, 6);
   assert.equal(result.stats.profiles, 4);
-  assert.equal(result.stats.templates, 14);
+  assert.equal(result.stats.templates, 16);
   assert.ok(result.stats.rulesBytes > 0 && result.stats.rulesBytes <= 24000);
 });
 

@@ -146,7 +146,9 @@
   ],
   "templates": [
     "templates/shared/result.ts",
+    "templates/shared/cn.ts",
     "templates/shared/env.web.ts",
+    "templates/shared/env.vite.ts",
     "templates/shared/env.expo.ts",
     "templates/shared/query-client.web.ts",
     "templates/shared/query-client.expo.ts",
