@@ -4,8 +4,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { detectProjectStack } from './lib/detect.mjs';
+import { diagnoseProject } from './lib/doctor.mjs';
 import { auditRepository } from './lib/audit.mjs';
-import { installGlobal, installProfile } from './lib/install.mjs';
+import { installGlobal, installProfile, uninstallGlobal } from './lib/install.mjs';
 import { scaffoldBase, scaffoldDomain, scaffoldFeature, scaffoldUi } from './lib/scaffold.mjs';
 import { validateRepository } from './lib/validate.mjs';
 
@@ -40,8 +41,10 @@ Usage:
   taaruu audit
   taaruu list
   taaruu detect [dir]
+  taaruu doctor [dir] [--json]
   taaruu init [--profile <id>] [--target antigravity|claude|both] [--dest <dir>] [--dry-run]
   taaruu install-global [--profile <id>] [--target antigravity|claude|both] [--dry-run]
+  taaruu uninstall-global [--target antigravity|claude|both] [--dry-run]
   taaruu scaffold base [--stack react|nextjs|expo] [--dest <dir>] [--force] [--dry-run]
   taaruu scaffold ui [--stack react|nextjs|expo] [--dest <dir>] [--force] [--dry-run]
   taaruu scaffold feature <name> [--stack react|nextjs|expo] [--dest <dir>] [--force] [--dry-run]
@@ -110,6 +113,39 @@ function handleInstallGlobal(flags) {
   console.log(JSON.stringify(installed, null, 2));
 }
 
+function handleUninstallGlobal(flags) {
+  const target = String(flags.target ?? 'both');
+  const dryRun = Boolean(flags['dry-run']);
+  const homeDir = os.homedir();
+
+  const result = uninstallGlobal({ rootDir: ROOT_DIR, homeDir, target, dryRun });
+  console.log(JSON.stringify(result, null, 2));
+}
+
+function handleDoctor(targetDir, flags) {
+  const resolved = path.resolve(process.cwd(), targetDir ?? '.');
+  const report = diagnoseProject(resolved);
+  if (flags.json) {
+    console.log(JSON.stringify(report, null, 2));
+    return;
+  }
+  console.log(`Taaruu Doctor — ${report.projectDir}`);
+  console.log(`Score: ${report.score}/100 (Grade ${report.grade}) | Files scanned: ${report.filesScanned}`);
+  console.log(`Frameworks: ${report.detected.frameworks.join(', ') || 'none'} | Styling: ${report.detected.styling.join(', ') || 'none'}`);
+  if (report.findings.length === 0) {
+    console.log('Findings: 0 issues detected.');
+  } else {
+    console.log(`\nFindings (${report.findings.length}):`);
+    for (const f of report.findings) {
+      const loc = f.file ? ` (${f.file})` : '';
+      console.log(`  - [${f.severity}] ${f.message}${loc}`);
+    }
+  }
+  if (report.recommendedCommands.length > 0) {
+    console.log(`\nNext steps: ${report.recommendedCommands.join(' && ')}`);
+  }
+}
+
 function handleScaffold(subcommand, nameArg, flags) {
   const destDir = path.resolve(process.cwd(), String(flags.dest ?? '.'));
   const detected = detectProjectStack(destDir);
@@ -155,8 +191,10 @@ function main() {
   if (command === 'audit') return handleAudit();
   if (command === 'list') return handleList();
   if (command === 'detect') return handleDetect(sub);
+  if (command === 'doctor') return handleDoctor(sub, flags);
   if (command === 'init') return handleInit(flags);
   if (command === 'install-global') return handleInstallGlobal(flags);
+  if (command === 'uninstall-global') return handleUninstallGlobal(flags);
   if (command === 'scaffold') return handleScaffold(sub, third, flags);
 
   throw new Error(`Unknown command "${command}". Run "taaruu help" for usage.`);
