@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { detectProjectStack } from './lib/detect.mjs';
 import { auditRepository } from './lib/audit.mjs';
 import { installGlobal, installProfile } from './lib/install.mjs';
-import { scaffoldBase, scaffoldDomain, scaffoldFeature } from './lib/scaffold.mjs';
+import { scaffoldBase, scaffoldDomain, scaffoldFeature, scaffoldUi } from './lib/scaffold.mjs';
 import { validateRepository } from './lib/validate.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,6 +43,7 @@ Usage:
   taaruu init [--profile <id>] [--target antigravity|claude|both] [--dest <dir>] [--dry-run]
   taaruu install-global [--profile <id>] [--target antigravity|claude|both] [--dry-run]
   taaruu scaffold base [--stack react|nextjs|expo] [--dest <dir>] [--force] [--dry-run]
+  taaruu scaffold ui [--stack react|nextjs|expo] [--dest <dir>] [--force] [--dry-run]
   taaruu scaffold feature <name> [--stack react|nextjs|expo] [--dest <dir>] [--force] [--dry-run]
   taaruu scaffold domain <name>
 `);
@@ -125,6 +126,10 @@ function handleScaffold(subcommand, nameArg, flags) {
     console.log(JSON.stringify(scaffoldBase({ rootDir: ROOT_DIR, destDir, stack, force, dryRun }), null, 2));
     return;
   }
+  if (subcommand === 'ui') {
+    console.log(JSON.stringify(scaffoldUi({ rootDir: ROOT_DIR, destDir, stack, force, dryRun }), null, 2));
+    return;
+  }
   if (subcommand === 'feature') {
     if (!nameArg) throw new Error('Feature name is required: taaruu scaffold feature <name>');
     console.log(JSON.stringify(scaffoldFeature({ destDir, featureName: nameArg, stack, force, dryRun }), null, 2));
@@ -135,7 +140,7 @@ function handleScaffold(subcommand, nameArg, flags) {
     console.log(JSON.stringify(scaffoldDomain({ rootDir: ROOT_DIR, domainName: nameArg }), null, 2));
     return;
   }
-  throw new Error(`Unknown scaffold subcommand "${subcommand}". Expected base, feature, or domain.`);
+  throw new Error(`Unknown scaffold subcommand "${subcommand}". Expected base, ui, feature, or domain.`);
 }
 
 function main() {
