@@ -1,9 +1,25 @@
 {
   "name": "taaruu",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Modular, cross-harness AI agent, skills, rules, hooks, and scaffolding suite for React, Next.js, Expo, Tailwind, and shadcn/ui.",
   "type": "module",
   "license": "MIT",
+  "files": [
+    "plugin.json",
+    ".claude-plugin",
+    "hooks.json",
+    "hooks",
+    "registry.json",
+    "rules",
+    "profiles",
+    "skills",
+    "agents",
+    "templates",
+    "scripts",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
   "homepage": "https://github.com/nosleepman1/taaruu#readme",
   "repository": {
     "type": "git",
