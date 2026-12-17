@@ -88,22 +88,32 @@ npm run ci:install-hook
 
 See [Self-Hosted & Local CI Guide](./docs/SELF_HOSTED_CI.md) to attach your machine as a free GitHub `self-hosted` runner.
 
-### 2. Global Installation (Antigravity + Claude Code + CLI)
+### 2. Zero-Clone Global Installation (Auto-Detects Antigravity & Claude Code)
+
+**One-liner Terminal Install** (downloads release, adds `taaruu` to `PATH`, auto-detects Antigravity & Claude Code):
 ```bash
-# Link the global `taaruu` CLI from this repository
-npm link
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.sh | sh
+```
+```powershell
+# Windows PowerShell
+irm https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.ps1 | iex
+```
+*(Mirror ready for `https://taaruu.abdallahdiouf.xyz/install.sh` & `/install.ps1`.)*
 
-# Install Taaruu globally into ~/.gemini/config/plugins/taaruu and ~/.claude/
-taaruu install-global
-
-# Or run directly without cloning first:
-npx github:nosleepman1/taaruu init --dest .
-
-# Cleanly remove only Taaruu global files (preserves existing ECC files)
-taaruu uninstall-global
+**Native Claude Code Marketplace (ECC-style)**:
+```text
+/plugin marketplace add nosleepman1/taaruu
+/plugin install taaruu@taaruu
 ```
 
-Read the [Complete Installation & Usage Guide](./docs/INSTALLATION.md) for full details.
+**Or zero-install via `npx`**:
+```bash
+npx github:nosleepman1/taaruu doctor .
+npx github:nosleepman1/taaruu init --dest .
+```
+
+Read the [Complete Installation & Usage Guide](./docs/INSTALLATION.md) for full details (including `taaruu uninstall-global`).
 
 ### 3. Diagnose, Detect Stack & Install Into Any Project
 ```bash

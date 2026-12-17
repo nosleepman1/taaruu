@@ -20,7 +20,7 @@ test('CLI commands execute cleanly end-to-end across help, list, validate, audit
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'taaruu-cli-e2e-'));
   try {
     assert.match(runCli(['help']), /taaruu audit/);
-    assert.match(runCli(['list']), /Taaruu v1\.1\.0/);
+    assert.match(runCli(['list']), /Taaruu v1\.2\.0/);
     assert.match(runCli(['validate']), /Validation passed:/);
     assert.match(runCli(['audit']), /Audit passed:/);
 

@@ -43,16 +43,31 @@ La plupart des configurations IA injectent d'énormes prompts dans le contexte e
 
 ## Démarrage rapide
 
-### 1. Installation globale (CLI + Antigravity + Claude Code)
+### 1. Installation globale zéro-clone (détection auto Antigravity & Claude Code)
+
+**En 1 ligne depuis le terminal** :
 ```bash
-npm link
-taaruu install-global
-# Ou directement sans cloner :
-npx github:nosleepman1/taaruu init --dest .
-# Désinstallation propre (sans toucher aux fichiers ECC existants) :
-taaruu uninstall-global
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.sh | sh
 ```
-Voir le [Guide d'installation complet](./INSTALLATION.fr.md).
+```powershell
+# Windows PowerShell
+irm https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.ps1 | iex
+```
+*(Miroir prêt pour `https://taaruu.abdallahdiouf.xyz/install.sh` & `/install.ps1`.)*
+
+**Ou nativement dans Claude Code (façon ECC)** :
+```text
+/plugin marketplace add nosleepman1/taaruu
+/plugin install taaruu@taaruu
+```
+
+**Ou sans rien installer via `npx`** :
+```bash
+npx github:nosleepman1/taaruu doctor .
+npx github:nosleepman1/taaruu init --dest .
+```
+Voir le [Guide d'installation complet](./INSTALLATION.fr.md) (incluant `taaruu uninstall-global`).
 
 ### 2. Audit de projet (`doctor`) & Installation ciblée
 ```bash

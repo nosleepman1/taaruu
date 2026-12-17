@@ -2,6 +2,14 @@
 
 All notable changes to **Taaruu** are documented in this file.
 
+## [1.2.0] - 2026-12-17
+
+### Added
+- **Native Claude Code Marketplace (ECC-style)**: Added `.claude-plugin/marketplace.json` and validator checks so users can install directly via `/plugin marketplace add nosleepman1/taaruu` and `/plugin install taaruu@taaruu`.
+- **Zero-Clone Terminal Installers**: Added `install.sh` (`curl -fsSL ... | sh`) and `install.ps1` (`irm ... | iex`) with Node >= 20 verification, global `taaruu` PATH setup, and automatic harness detection.
+- **Auto-Detecting Global Target (`--target auto`)**: `taaruu install-global` now defaults to `auto`, detecting installed `~/.gemini` (Antigravity) and `~/.claude` (Claude Code) harnesses automatically.
+- **Official Domain Homepage**: Updated plugin metadata and documentation links for `https://taaruu.abdallahdiouf.xyz`.
+
 ## [1.1.0] - 2026-12-17
 
 ### Added

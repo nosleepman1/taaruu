@@ -20,7 +20,36 @@ git --version
 
 ---
 
-## Method 1: Zero-Install One-Off Execution (`npx`)
+## Method 1: Zero-Clone One-Line Installer (Recommended)
+
+Downloads Taaruu, adds the `taaruu` CLI to your `PATH`, and **auto-detects Antigravity (`~/.gemini`) and Claude Code (`~/.claude`)** without overwriting existing ECC files:
+
+```bash
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.sh | sh
+# (or once live on custom domain: https://taaruu.abdallahdiouf.xyz/install.sh)
+```
+
+```powershell
+# Windows PowerShell
+irm https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.ps1 | iex
+# (or once live on custom domain: https://taaruu.abdallahdiouf.xyz/install.ps1)
+```
+
+---
+
+## Method 2: Native Claude Code Marketplace (ECC-Style)
+
+Install directly inside Claude Code via `.claude-plugin/marketplace.json`:
+
+```text
+/plugin marketplace add nosleepman1/taaruu
+/plugin install taaruu@taaruu
+```
+
+---
+
+## Method 3: Zero-Install One-Off Execution (`npx`)
 
 Run Taaruu directly from GitHub on any React, Next.js, or Expo project without cloning first:
 
@@ -32,9 +61,7 @@ npx github:nosleepman1/taaruu scaffold base --dest .
 
 ---
 
-## Method 2: Global Installation (Recommended for Daily Use)
-
-Clone once, link the global `taaruu` binary, and install the global plugin bundles for both Antigravity and Claude Code:
+## Method 4: Manual Clone + Global Link (For Contributors)
 
 ```bash
 git clone https://github.com/nosleepman1/taaruu.git

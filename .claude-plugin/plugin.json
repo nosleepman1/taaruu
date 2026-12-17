@@ -1,8 +1,8 @@
 {
   "name": "taaruu",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Production-grade AI engineering rules, skills, specialized agents, and safety hooks for React, Next.js App Router, Expo/React Native, Tailwind CSS, and shadcn/ui.",
-  "homepage": "https://github.com/nosleepman1/taaruu",
+  "homepage": "https://taaruu.abdallahdiouf.xyz",
   "repository": "https://github.com/nosleepman1/taaruu",
   "skills": "./skills",
   "agents": "./agents",

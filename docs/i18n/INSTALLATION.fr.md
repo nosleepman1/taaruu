@@ -13,7 +13,34 @@ Ce guide couvre toutes les méthodes pour installer, configurer, scaffolder, aud
 
 ---
 
-## Méthode 1 : Exécution directe sans installation (`npx`)
+## Méthode 1 : Installation 1 ligne sans cloner (Recommandée)
+
+Télécharge Taaruu, ajoute le CLI `taaruu` au `PATH`, et **détecte automatiquement Antigravity (`~/.gemini`) et Claude Code (`~/.claude`)** sans écraser ECC :
+
+```bash
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.sh | sh
+# (ou sur le domaine officiel : https://taaruu.abdallahdiouf.xyz/install.sh)
+```
+
+```powershell
+# Windows PowerShell
+irm https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.ps1 | iex
+# (ou sur le domaine officiel : https://taaruu.abdallahdiouf.xyz/install.ps1)
+```
+
+---
+
+## Méthode 2 : Marketplace natif Claude Code (façon ECC)
+
+```text
+/plugin marketplace add nosleepman1/taaruu
+/plugin install taaruu@taaruu
+```
+
+---
+
+## Méthode 3 : Exécution directe sans installation (`npx`)
 
 ```bash
 npx github:nosleepman1/taaruu doctor .
@@ -23,7 +50,7 @@ npx github:nosleepman1/taaruu scaffold base --dest .
 
 ---
 
-## Méthode 2 : Installation Globale (Recommandée au quotidien)
+## Méthode 4 : Clone manuel (Contributeurs)
 
 ```bash
 git clone https://github.com/nosleepman1/taaruu.git
