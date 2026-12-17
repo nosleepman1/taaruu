@@ -19,6 +19,8 @@ metadata:
 
 Ship interfaces that feel instantaneous and hold up against common web and mobile threat vectors.
 
+For multi-language formatting (i18n/RTL), Next.js Web launch, and Expo App Store / Play Store release checklists, read [i18n-and-release-checklist.md](./references/i18n-and-release-checklist.md).
+
 ## 1. Web & Next.js Performance (Core Web Vitals)
 
 - **LCP <= 2.5s**:
