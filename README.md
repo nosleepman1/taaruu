@@ -33,7 +33,7 @@ taaruu/
 ├── profiles/                     # Stack bundles (frontend-react, frontend-nextjs, frontend-expo, frontend-all)
 ├── skills/                       # 12 progressive-disclosure skills + references/
 ├── agents/                       # 6 specialized engineering & design agents
-├── templates/                    # 14 zero-any TypeScript/TSX templates (Web, Next.js, Expo, UI)
+├── templates/                    # 16 zero-any TypeScript/TSX templates (Web, Next.js, Expo, UI)
 └── scripts/                      # Zero-dependency Node.js CLI, detector, installer & hooks
 ```
 
@@ -107,6 +107,7 @@ taaruu init --dest /path/to/your-app --dry-run
 ### 4. Scaffold Modular Architecture (Non-Destructive)
 ```bash
 taaruu scaffold base --stack nextjs --dest /path/to/your-app
+taaruu scaffold ui --stack nextjs --dest /path/to/your-app
 taaruu scaffold feature invoices --stack nextjs --dest /path/to/your-app
 ```
 

@@ -56,6 +56,7 @@ taaruu init --dest /chemin/vers/ton-app --dry-run
 ### 3. Scaffolding d'architecture modulaire (non-destructif)
 ```bash
 taaruu scaffold base --stack nextjs --dest /chemin/vers/ton-app
+taaruu scaffold ui --stack nextjs --dest /chemin/vers/ton-app
 taaruu scaffold feature invoices --stack nextjs --dest /chemin/vers/ton-app
 ```
 
