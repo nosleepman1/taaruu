@@ -3,6 +3,7 @@
 ![Taaruu — AI Engineering & Design Craft Suite](./assets/taaruu-banner.jpg)
 
 [![Self-Hosted CI](https://github.com/nosleepman1/taaruu/actions/workflows/ci.yml/badge.svg)](https://github.com/nosleepman1/taaruu/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/taaruu.svg)](https://www.npmjs.com/package/taaruu)
 [![Release v1.2.0](https://img.shields.io/badge/release-v1.2.0-E5C07B.svg)](https://github.com/nosleepman1/taaruu/releases/tag/v1.2.0)
 [![Doctor Score 100/100](https://img.shields.io/badge/taaruu_doctor-100%2F100_Grade_A-10B981.svg)](https://taaruu.abdallahdiouf.xyz/playground)
 [![License: MIT](https://img.shields.io/badge/license-MIT-F5F5F7.svg)](./LICENSE)
@@ -47,11 +48,15 @@ irm https://taaruu.abdallahdiouf.xyz/install.ps1 | iex
 /plugin install taaruu@taaruu
 ```
 
-### 3. Zero-Install One-Off Execution (`npx`)
+### 3. Official npm Package (`npx` / Global)
 
 ```bash
-npx github:nosleepman1/taaruu doctor .
-npx github:nosleepman1/taaruu init --dest .
+# Run directly without installing
+npx taaruu doctor .
+npx taaruu init --dest .
+
+# Or install the CLI globally via npm
+npm install -g taaruu
 ```
 
 ### 4. Audit & Scaffold Any Project (Non-Destructive)

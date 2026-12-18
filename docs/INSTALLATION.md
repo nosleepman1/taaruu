@@ -51,14 +51,18 @@ Install directly inside Claude Code via `.claude-plugin/marketplace.json`:
 
 ---
 
-## Method 3: Zero-Install One-Off Execution (`npx`)
+## Method 3: Official npm Package (`npx` / Global)
 
-Run Taaruu directly from GitHub on any React, Next.js, or Expo project without cloning first:
+Run Taaruu directly from npm on any React, Next.js, or Expo project, or install globally:
 
 ```bash
-npx github:nosleepman1/taaruu doctor .
-npx github:nosleepman1/taaruu init --dest .
-npx github:nosleepman1/taaruu scaffold base --dest .
+# Zero-install execution
+npx taaruu doctor .
+npx taaruu init --dest .
+npx taaruu scaffold base --dest .
+
+# Or install globally via npm
+npm install -g taaruu
 ```
 
 ---

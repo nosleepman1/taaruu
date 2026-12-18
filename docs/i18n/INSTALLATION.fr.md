@@ -42,12 +42,16 @@ irm https://taaruu.abdallahdiouf.xyz/install.ps1 | iex
 
 ---
 
-## Méthode 3 : Exécution directe sans installation (`npx`)
+## Méthode 3 : Package officiel npm (`npx` / Global)
 
 ```bash
-npx github:nosleepman1/taaruu doctor .
-npx github:nosleepman1/taaruu init --dest .
-npx github:nosleepman1/taaruu scaffold base --dest .
+# Exécution directe sans installation
+npx taaruu doctor .
+npx taaruu init --dest .
+npx taaruu scaffold base --dest .
+
+# Ou installation globale via npm
+npm install -g taaruu
 ```
 
 ---

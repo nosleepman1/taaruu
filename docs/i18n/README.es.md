@@ -3,6 +3,7 @@
 ![Taaruu — Suite de Ingeniería IA y Design Craft](../../assets/taaruu-banner.jpg)
 
 [![Self-Hosted CI](https://github.com/nosleepman1/taaruu/actions/workflows/ci.yml/badge.svg)](https://github.com/nosleepman1/taaruu/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/taaruu.svg)](https://www.npmjs.com/package/taaruu)
 [![Release v1.2.0](https://img.shields.io/badge/release-v1.2.0-E5C07B.svg)](https://github.com/nosleepman1/taaruu/releases/tag/v1.2.0)
 [![Doctor Score 100/100](https://img.shields.io/badge/taaruu_doctor-100%2F100_Grade_A-10B981.svg)](https://taaruu.abdallahdiouf.xyz/playground)
 [![License: MIT](https://img.shields.io/badge/license-MIT-F5F5F7.svg)](../../LICENSE)
@@ -40,6 +41,12 @@ irm https://taaruu.abdallahdiouf.xyz/install.ps1 | iex
 # Marketplace nativo en Claude Code
 /plugin marketplace add nosleepman1/taaruu
 /plugin install taaruu@taaruu
+```
+```bash
+# Ejecutar directamente con npm / npx
+npx taaruu doctor .
+npx taaruu init --dest .
+npm install -g taaruu
 ```
 ```bash
 # Auditar y generar arquitectura en cualquier proyecto
