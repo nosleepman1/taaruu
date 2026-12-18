@@ -26,14 +26,16 @@ Downloads Taaruu, adds the `taaruu` CLI to your `PATH`, and **auto-detects Antig
 
 ```bash
 # macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.sh | sh
-# (or once live on custom domain: https://taaruu.abdallahdiouf.xyz/install.sh)
+curl -fsSL https://taaruu.abdallahdiouf.xyz/install.sh | sh
+# GitHub raw fallback:
+# curl -fsSL https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.sh | sh
 ```
 
 ```powershell
 # Windows PowerShell
-irm https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.ps1 | iex
-# (or once live on custom domain: https://taaruu.abdallahdiouf.xyz/install.ps1)
+irm https://taaruu.abdallahdiouf.xyz/install.ps1 | iex
+# GitHub raw fallback:
+# irm https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.ps1 | iex
 ```
 
 ---
@@ -86,7 +88,7 @@ taaruu list
 
 ---
 
-## Method 3: Per-Project Team Installation
+## Method 5: Per-Project Team Installation
 
 Install Taaruu inside a shared repository so every teammate gets the exact stack profile:
 

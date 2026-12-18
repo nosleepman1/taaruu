@@ -19,14 +19,16 @@ Télécharge Taaruu, ajoute le CLI `taaruu` au `PATH`, et **détecte automatique
 
 ```bash
 # macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.sh | sh
-# (ou sur le domaine officiel : https://taaruu.abdallahdiouf.xyz/install.sh)
+curl -fsSL https://taaruu.abdallahdiouf.xyz/install.sh | sh
+# Fallback GitHub brut :
+# curl -fsSL https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.sh | sh
 ```
 
 ```powershell
 # Windows PowerShell
-irm https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.ps1 | iex
-# (ou sur le domaine officiel : https://taaruu.abdallahdiouf.xyz/install.ps1)
+irm https://taaruu.abdallahdiouf.xyz/install.ps1 | iex
+# Fallback GitHub brut :
+# irm https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.ps1 | iex
 ```
 
 ---
@@ -68,7 +70,7 @@ taaruu install-global
 
 ---
 
-## Méthode 3 : Installation par Projet (Équipe)
+## Méthode 5 : Installation par Projet (Équipe)
 
 ```bash
 # 1. Détecter la stack (supporte tsconfig.json avec commentaires JSONC)

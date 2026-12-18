@@ -2,24 +2,78 @@
 
 ![Taaruu — AI Engineering & Design Craft Suite](./assets/taaruu-banner.jpg)
 
-[![CI](https://github.com/nosleepman1/taaruu/actions/workflows/ci.yml/badge.svg)](https://github.com/nosleepman1/taaruu/actions/workflows/ci.yml)
+[![Self-Hosted CI](https://github.com/nosleepman1/taaruu/actions/workflows/ci.yml/badge.svg)](https://github.com/nosleepman1/taaruu/actions/workflows/ci.yml)
+[![Release v1.2.0](https://img.shields.io/badge/release-v1.2.0-E5C07B.svg)](https://github.com/nosleepman1/taaruu/releases/tag/v1.2.0)
+[![Doctor Score 100/100](https://img.shields.io/badge/taaruu_doctor-100%2F100_Grade_A-10B981.svg)](https://taaruu.abdallahdiouf.xyz/playground)
+[![License: MIT](https://img.shields.io/badge/license-MIT-F5F5F7.svg)](./LICENSE)
 
-**English** | [Français](./docs/i18n/README.fr.md) | [Full Installation Guide](./docs/INSTALLATION.md)
+**English** | [Français](./docs/i18n/README.fr.md) | [Español](./docs/i18n/README.es.md) | [Português](./docs/i18n/README.pt.md) · [Live Platform](https://taaruu.abdallahdiouf.xyz) · [Interactive Craft Lab](https://taaruu.abdallahdiouf.xyz/playground) · [Installation Guide](./docs/INSTALLATION.md)
 
-> **Modular, cross-harness AI Engineering & Design Craft Suite** for **React**, **Next.js App Router**, **Expo / React Native**, **Tailwind CSS**, and **shadcn/ui** — built for **Antigravity** and **Claude Code**.
+> **Modular, cross-harness AI Engineering & Design Craft Suite** for **React**, **Next.js App Router**, **Expo / React Native**, **Tailwind CSS**, and **shadcn/ui** — built natively for **Antigravity** and **Claude Code**.
 
 ---
 
 ## Why Taaruu?
 
-Most AI coding setups dump giant prompts into context and generate monolithic files, `any` types, `localStorage` token leaks, emoji-filled "AI slop" cards, and towering single-page forms.
+Most AI coding setups dump giant system prompts into context and still ship monolithic files, `any` types, `localStorage` JWT leaks, raw emoji "AI slop" cards, and endless flat forms.
 
-**Taaruu** separates engineering and design discipline into four lean, composable layers:
+**Taaruu** (*"beauty / aesthetics"* in Wolof) enforces engineering and product design discipline across four lean, composable layers:
 
-1. **Always-On Rules (`rules/AGENTS.md`)** — Concise non-negotiable engineering & UX laws + a progressive-disclosure routing matrix (well under Antigravity's 24 KB limit).
-2. **Progressive Skills (`skills/*/SKILL.md`)** — 12 deep engineering & design playbooks loaded on demand (`core`, `nextjs`, `expo`, `tanstack-zustand-auth`, `tailwind-shadcn`, `design-system`, `motion-interactions`, `onboarding-forms-auth`, `testing-tdd`, `perf-security`).
-3. **Specialized Agents (`agents/*.md`)** — 6 dedicated roles (`taaruu-architect`, `taaruu-designer`, `taaruu-ux-critic`, `taaruu-reviewer`, `taaruu-tester`, `taaruu-perf-a11y`).
-4. **Lifecycle Hooks (`hooks.json` + `scripts/hooks/*.mjs`)** — Cross-platform Node.js hooks that auto-detect your stack at session start, block secret/token leaks, and guard UI components against emojis, `transition-all`, and `react-icons`.
+1. **Always-On Rules (`rules/AGENTS.md`)** — Concise non-negotiable engineering & UX laws (`~6.6 KB`, well under Antigravity's `24 KB` cap) plus a progressive-disclosure routing matrix.
+2. **12 Progressive Skills (`skills/*/SKILL.md`)** — Deep playbooks loaded only on demand across architecture, TypeScript/Zod, Next.js App Router, Expo offline-first, auth, motion, and testing.
+3. **6 Specialized Agents (`agents/*.md`)** — `taaruu-architect`, `taaruu-designer`, `taaruu-ux-critic`, `taaruu-reviewer`, `taaruu-tester`, `taaruu-perf-a11y`.
+4. **3 Real-Time Hooks (`hooks.json` + `scripts/hooks/*.mjs`)** — Auto-detect your stack at session start, **DENY** hardcoded secrets and `localStorage` auth tokens, and **ASK** on `: any`, `transition-all`, raw UI emojis, or `react-icons`.
+
+---
+
+## Quickstart (Zero-Clone)
+
+### 1. One-Line Global Install (Auto-Detects Antigravity & Claude Code)
+
+```bash
+# macOS / Linux
+curl -fsSL https://taaruu.abdallahdiouf.xyz/install.sh | sh
+```
+```powershell
+# Windows PowerShell
+irm https://taaruu.abdallahdiouf.xyz/install.ps1 | iex
+```
+*(GitHub raw fallback: `https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.sh` & `/install.ps1`)*
+
+### 2. Native Claude Code Plugin Marketplace (ECC-Style)
+
+```text
+/plugin marketplace add nosleepman1/taaruu
+/plugin install taaruu@taaruu
+```
+
+### 3. Zero-Install One-Off Execution (`npx`)
+
+```bash
+npx github:nosleepman1/taaruu doctor .
+npx github:nosleepman1/taaruu init --dest .
+```
+
+### 4. Audit & Scaffold Any Project (Non-Destructive)
+
+```bash
+# Score any React, Next.js, or Expo codebase (0-100 Grade A-F)
+taaruu doctor /path/to/your-app
+
+# Install rules, skills, agents, and hooks into .agents/ and .claude/
+taaruu init --dest /path/to/your-app
+
+# Scaffold shared architecture, tactile UI primitives, and 5-state feature slices
+taaruu scaffold base --stack nextjs --dest /path/to/your-app
+taaruu scaffold ui --stack nextjs --dest /path/to/your-app
+taaruu scaffold feature invoices --stack nextjs --dest /path/to/your-app
+```
+
+---
+
+## Dogfooded in Production
+
+The official showcase, bilingual documentation hub, and live Craft Lab at **[taaruu.abdallahdiouf.xyz](https://taaruu.abdallahdiouf.xyz)** ([`nosleepman1/taaruu-web`](https://github.com/nosleepman1/taaruu-web)) is built directly with **Taaruu** (`taaruu init` + `taaruu scaffold base` + `taaruu scaffold ui`) and scores **`100/100 (Grade A)`** on `taaruu doctor .`.
 
 ---
 
@@ -28,7 +82,7 @@ Most AI coding setups dump giant prompts into context and generate monolithic fi
 ```text
 taaruu/
 ├── plugin.json                   # Native Antigravity plugin manifest
-├── .claude-plugin/plugin.json    # Claude Code plugin manifest
+├── .claude-plugin/               # Claude Code plugin & marketplace manifests
 ├── hooks.json                    # SessionStart + PreToolUse security & anti-slop hooks
 ├── registry.json                 # Machine-readable catalog (core + frontend -> backend/devops)
 ├── rules/AGENTS.md               # Always-on rules & skill router
@@ -36,7 +90,7 @@ taaruu/
 ├── skills/                       # 12 progressive-disclosure skills + references/
 ├── agents/                       # 6 specialized engineering & design agents
 ├── templates/                    # 16 zero-any TypeScript/TSX templates (Web, Next.js, Expo, UI)
-└── scripts/                      # Zero-dependency Node.js CLI, detector, installer & hooks
+└── scripts/                      # Zero-dependency Node.js CLI, detector, doctor, scaffolder & 6-gate CI
 ```
 
 ---
@@ -48,103 +102,47 @@ taaruu/
 |---|---|---|
 | `core-feature-architecture` | `core` | Feature-Sliced Modular Architecture (`api/`, `schemas/`, `domain/`, `hooks/`, `stores/`, `components/`, `views/`, `index.ts`) |
 | `core-typescript-zod` | `core` | Zero `any`, Zod single source of truth, NestJS-aligned `Result<T, E>`, branded IDs, immutable updates |
-| `fe-react-patterns` | `frontend` | React 18/19 render purity, state placement tree, hooks discipline, Suspense/Error Boundaries |
-| `fe-nextjs-production` | `frontend` | App Router RSC default, `server-only` DAL with RBAC, Zod Server Actions, zero waterfalls, headers |
+| `fe-react-patterns` | `frontend` | React 18/19 render purity, state placement tree, hooks discipline, Suspense & Error Boundaries |
+| `fe-nextjs-production` | `frontend` | App Router RSC default, `server-only` DAL with RBAC, Zod Server Actions, zero waterfalls, security headers |
 | `fe-expo-offline-native` | `frontend` | Expo Router, NativeWind v4 + React Native Reusables, FlashList, Reanimated, MMKV + NetInfo offline-first |
-| `fe-tanstack-zustand-auth` | `frontend` | Query Key Factories, tuned cache times, atomic Zustand, HttpOnly cookies (Web) + SecureStore (Expo), single-flight 401 refresh |
+| `fe-tanstack-zustand-auth` | `frontend` | Query Key Factories, atomic Zustand, `HttpOnly` cookies (Web) + `SecureStore` (Expo), single-flight 401 refresh |
 | `fe-tailwind-shadcn-base` | `frontend` | Semantic CSS variable tokens, `cn()`, CVA variants, Radix accessibility parity with NativeWind |
-| `fe-design-system` | `frontend` | Adoption-first UX, Jakob's Law mobile nav, 60-30-10 single focal CTA, Khroma/OKLCH, 7 sector playbooks, alignment, zero emojis |
-| `fe-motion-interactions` | `frontend` | Emil Kowalski motion rules, tactile button feedback on every click, mandatory skeleton loading, optimistic + Undo UX |
-| `fe-onboarding-forms-auth` | `frontend` | Animated 2–4 step onboarding, mandatory Multi-Step Forms above thresholds, default OAuth (Google, Apple, Facebook/GitHub) |
-| `fe-testing-tdd` | `frontend` | Red-Green-Refactor (>= 80% coverage), Vitest/RTL, Jest/RNTL, MSW, Playwright, Maestro |
-| `fe-perf-security` | `frontend` | Core Web Vitals (LCP/INP/CLS), Expo 60/120fps, XSS/CSRF/CSP/`NEXT_PUBLIC_*` & `EXPO_PUBLIC_*` safety |
+| `fe-design-system` | `frontend` | Adoption-first UX, Jakob's Law mobile nav, 60-30-10 single focal CTA, Khroma/OKLCH, 7 sector playbooks, zero emojis |
+| `fe-motion-interactions` | `frontend` | Emil Kowalski motion rules, tactile button feedback (`active:scale-[0.97]`), mandatory skeleton loading |
+| `fe-onboarding-forms-auth` | `frontend` | Animated 2–4 step onboarding, mandatory Multi-Step Forms past field thresholds, Google + Apple + GitHub OAuth |
+| `fe-testing-tdd` | `frontend` | Red-Green-Refactor (`>= 80%` coverage), Vitest/RTL, Jest/RNTL, MSW, Playwright, Maestro |
+| `fe-perf-security` | `frontend` | Core Web Vitals (LCP/INP/CLS), Expo 60/120fps, XSS/CSRF/CSP, `NEXT_PUBLIC_*` & `EXPO_PUBLIC_*` hygiene |
 
-### Specialized Agents (6)
-- `taaruu-architect` — Modular slicing, RSC/Client boundaries, monorepo & offline sync architecture
-- `taaruu-designer` — Sector palettes (60-30-10), Jakob's Law nav, typography, tactile motion, and onboarding craft
-- `taaruu-ux-critic` — 10-point Anti-Slop & Product Adoption auditor with `file:line` scorecard
-- `taaruu-reviewer` — Severity-ranked code, type, and security reviewer
-- `taaruu-tester` — TDD workflow, MSW integration, Playwright & Maestro E2E
-- `taaruu-perf-a11y` — Core Web Vitals, native FPS, and WCAG 2.2 AA auditor
-
-### Profiles (4)
-- `frontend-react` — React + Vite + Tailwind + shadcn/ui
-- `frontend-nextjs` — Next.js App Router + Tailwind + shadcn/ui
-- `frontend-expo` — Expo / React Native + NativeWind + Offline-First
-- `frontend-all` — Complete suite (Web + Next.js + Expo + Monorepo)
+### Specialized Agents (6) & Profiles (4)
+- **Agents**: `taaruu-architect` · `taaruu-designer` · `taaruu-ux-critic` · `taaruu-reviewer` · `taaruu-tester` · `taaruu-perf-a11y`
+- **Profiles**: `frontend-react` · `frontend-nextjs` · `frontend-expo` · `frontend-all`
 
 ---
 
-## Quickstart
+## Self-Hosted & Local 6-Gate CI
 
-### 1. Validate, Audit & Run Full Self-Hosted CI
 ```bash
-# Run all 6 CI gates locally (validate, syntax check, zero-any/anti-slop audit, >=80% coverage tests, CLI smoke, hook contracts)
+# Run all 6 CI gates locally (0 external npm dependencies)
 npm run ci
 
 # Enforce the 6-gate CI automatically before every git push
 npm run ci:install-hook
 ```
 
-See [Self-Hosted & Local CI Guide](./docs/SELF_HOSTED_CI.md) to attach your machine as a free GitHub `self-hosted` runner.
-
-### 2. Zero-Clone Global Installation (Auto-Detects Antigravity & Claude Code)
-
-**One-liner Terminal Install** (downloads release, adds `taaruu` to `PATH`, auto-detects Antigravity & Claude Code):
-```bash
-# macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.sh | sh
-```
-```powershell
-# Windows PowerShell
-irm https://raw.githubusercontent.com/nosleepman1/taaruu/main/install.ps1 | iex
-```
-*(Mirror ready for `https://taaruu.abdallahdiouf.xyz/install.sh` & `/install.ps1`.)*
-
-**Native Claude Code Marketplace (ECC-style)**:
-```text
-/plugin marketplace add nosleepman1/taaruu
-/plugin install taaruu@taaruu
-```
-
-**Or zero-install via `npx`**:
-```bash
-npx github:nosleepman1/taaruu doctor .
-npx github:nosleepman1/taaruu init --dest .
-```
-
-Read the [Complete Installation & Usage Guide](./docs/INSTALLATION.md) for full details (including `taaruu uninstall-global`).
-
-### 3. Diagnose, Detect Stack & Install Into Any Project
-```bash
-# Score any React / Next.js / Expo project (0-100) for architecture, security & anti-slop craft
-taaruu doctor /path/to/your-app
-
-# Auto-detects stack and installs into both .agents/plugins/taaruu (Antigravity) and .claude/ (Claude Code)
-taaruu init --dest /path/to/your-app
-
-# Preview without writing files
-taaruu init --dest /path/to/your-app --dry-run
-```
-
-### 4. Scaffold Modular Architecture (Non-Destructive)
-```bash
-taaruu scaffold base --stack nextjs --dest /path/to/your-app
-taaruu scaffold ui --stack nextjs --dest /path/to/your-app
-taaruu scaffold feature invoices --stack nextjs --dest /path/to/your-app
-```
+See [Self-Hosted & Local CI Guide](./docs/SELF_HOSTED_CI.md) to run the repository workflow on your own `self-hosted` runner.
 
 ---
 
 ## Roadmap
 
-- **Backend Domain (NestJS)**: Run `node scripts/cli.mjs scaffold domain backend` to add NestJS modules, Prisma/Drizzle, dual Cookie/Bearer JWT guards, and OpenAPI/Zod sync.
-- **Multi-Language READMEs**: Add French and additional language translations under `docs/i18n/`.
+- **Backend Domain (NestJS v2.0)**: `node scripts/cli.mjs scaffold domain backend` — modular NestJS architecture, Prisma/Drizzle DALs, hybrid `HttpOnly` Cookie + Expo Bearer JWT guards, Zod/OpenAPI contracts.
+- **Additional Translations**: Community translations welcomed under `docs/i18n/`.
 
 ---
 
 ## Contributing, Security & License
 
+- [Complete Installation Guide](./docs/INSTALLATION.md)
 - [Contributing Guide](./CONTRIBUTING.md)
 - [Security Policy](./SECURITY.md)
 - [Changelog](./CHANGELOG.md)
