@@ -4,6 +4,9 @@
   "description": "Modular, cross-harness AI agent, skills, rules, hooks, and scaffolding suite for React, Next.js, Expo, Tailwind, and shadcn/ui.",
   "type": "module",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "plugin.json",
     ".claude-plugin",
@@ -44,7 +47,8 @@
     "ci": "node scripts/ci-local.mjs",
     "ci:install-hook": "node scripts/setup-local-hooks.mjs",
     "list": "node scripts/cli.mjs list",
-    "detect": "node scripts/cli.mjs detect"
+    "detect": "node scripts/cli.mjs detect",
+    "prepublishOnly": "npm run ci"
   },
   "keywords": [
     "ai-agent",
