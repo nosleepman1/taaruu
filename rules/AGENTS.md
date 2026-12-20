@@ -1,6 +1,6 @@
 # Taaruu — Always-On Engineering & Design Rules
 
-Taaruu enforces production-grade architecture, strict TypeScript + Zod contracts, high-performance caching, hardened authentication, and adoption-first UI craft across **React**, **Next.js App Router**, **Expo / React Native**, **Tailwind CSS**, and **shadcn/ui (NativeWind / React Native Reusables)**.
+Taaruu enforces production-grade architecture, strict TypeScript + Zod contracts, high-performance caching, hardened authentication, and **human-crafted anti-AI-slop design** across **React**, **Next.js App Router**, **Expo / React Native**, **Tailwind CSS**, and **shadcn/ui (NativeWind / React Native Reusables)**.
 
 ## 1. Progressive Disclosure & Skill Routing
 
@@ -15,7 +15,7 @@ Load the matching skill (`skills/<id>/SKILL.md`) before designing or writing sub
 | Building Expo / React Native screens, Expo Router, MMKV, or offline sync | `skills/fe-expo-offline-native/SKILL.md` |
 | Configuring TanStack Query, Zustand stores, or NestJS HttpOnly/Bearer auth | `skills/fe-tanstack-zustand-auth/SKILL.md` |
 | Styling with Tailwind CSS, shadcn/ui, CVA, or NativeWind Reusables | `skills/fe-tailwind-shadcn-base/SKILL.md` |
-| Designing sector palettes, Jakob's Law nav, typography, icons, or alignment | `skills/fe-design-system/SKILL.md` |
+| Art-direction archetypes, anti-2025-AI-slop, palettes, Jakob nav, typography | `skills/fe-design-system/SKILL.md` |
 | Implementing Emil Kowalski motion, tactile button feedback, or skeletons | `skills/fe-motion-interactions/SKILL.md` |
 | Building animated onboarding, multi-step forms, or OAuth social login | `skills/fe-onboarding-forms-auth/SKILL.md` |
 | Writing unit, integration, MSW, Playwright, or Maestro E2E tests | `skills/fe-testing-tdd/SKILL.md` |
@@ -37,16 +37,17 @@ Load the matching skill (`skills/<id>/SKILL.md`) before designing or writing sub
   - **Mobile (Expo / React Native)**: Store Bearer tokens exclusively in **`expo-secure-store`** with a single-flight `/auth/refresh` queue. Never store tokens in `AsyncStorage` or unencrypted MMKV.
 - **Public Env Hygiene**: Never place secrets or service-role keys in `NEXT_PUBLIC_*` or `EXPO_PUBLIC_*`. Validate env vars with Zod at startup.
 
-## 4. Design, Adoption & UX Non-Negotiables
+## 4. Art Direction, Anti-AI-Slop & UX Non-Negotiables
 
-- **Adopt, Don't Decode**: Clarity > complexity. Interfaces must invite immediate natural use without walls of helper text. Let screens breathe with generous `4px/8px` whitespace, consistent left alignment, concentric radii, and unbreakable typography (`tabular-nums` on figures, `text-wrap: balance` on titles).
-- **Jakob's Law on Mobile**: Use familiar YouTube/Instagram/WhatsApp ergonomics (3–5 bottom tabs in the thumb zone, bottom sheets over center popups, `>= 44x44pt` iOS / `>= 48x48dp` Android targets).
-- **60-30-10 & Single Focal Accent**: Pair Khroma/OKLCH sector palettes with one surgical focal CTA color (Spotify green Play, PayPal blue Send, Netflix red CTA). Never use pure `#000000` in dark mode (`#0A0A0C` -> `#121216` with `1px` translucent borders).
-- **Zero Raw Emojis + One Vector Icon Set**: Strictly ban raw UI emojis (`🚀`, `✨`, `🔥`, `⚡`). Use **`lucide-react`** or **`@phosphor-icons/react`** (`phosphor-react-native` for Expo parity) at uniform stroke/size — avoid `react-icons`.
-- **Tactile Feedback & Emil Kowalski Motion**: Every button reacts immediately (`active:scale-[0.97]` + GPU transitions on Web; Reanimated + `expo-haptics` on Expo). Follow frequency rules (`Cmd+K` = `0ms`), never `scale(0)`, exit faster than enter, GPU-only (`transform`, `opacity`), ban `transition-all`, and honor `useReducedMotion()`.
-- **Skeleton Loading Always**: Render dimension-matched skeletons for every async fetch (zero CLS) + optimistic UI with Undo toasts (`sonner` / `burnt`).
-- **Multi-Step Forms & Social Auth**: Any form exceeding `4` fields (Mobile) or `6` fields (Desktop) MUST become a **Multi-Step Form** with progress bar and preserved state. Always offer **Google + Apple** (mandatory on iOS when OAuth exists) + relevant social providers, and keep onboarding short (2–4 steps, animated, skippable).
-- **Five UI States**: Loading skeleton, empty + CTA, filtered-empty + reset, recoverable error + retry, and success.
+- **No 2025 AI Slop**: Never default blindly to dark obsidian `#0A0A0C` + radial glow + grid wallpaper + pill-eyebrow above H1 + `Inter`-only typography + `rounded-2xl` icon-in-square bento box-soup. Lock a named archetype first (*Editorial Print*, *Swiss Monograph*, *Warm Tactile Consumer*, *Precision Pro Tool*, or *Immersive Media Dark*) from `skills/fe-design-system/references/archetypes-and-anti-slop.md`.
+- **Light / Warm Paper Default + Rhythm**: Default to Light / Warm Paper (`#F5F2EB`, `#FAFAFA`) unless media/cockpit justifies dark. Replace nested cards with full-bleed bands, inverted-ink contrast sections, and `1px` hairline dividers (`border-t` / `border-b`); max 1 card motif per viewport.
+- **Expressive Typography**: Pair distinctive Display + Body + Mono fonts (`Instrument Serif`, `Fraunces`, `Bricolage Grotesque`, `Space Grotesk`, `Newsreader`) with strong scale contrast (`>= 3.2x` H1-to-body), `tabular-nums`, and `text-wrap: balance`.
+- **Adopt, Don't Decode**: Clarity > complexity. Generous `4px/8px` whitespace, consistent left optical axis, concentric radii matching the archetype, short copy.
+- **Jakob's Law on Mobile**: Familiar YouTube/Instagram/WhatsApp ergonomics (3–5 bottom tabs in the thumb zone, bottom sheets over center popups, `>= 44x44pt` iOS / `>= 48x48dp` Android targets).
+- **60-30-10 & Single Focal Accent**: Reserve one surgical CTA color (Spotify Play, PayPal Send, Signal Vermilion, Cobalt) calibrated via Khroma/OKLCH with WCAG 2.2 AA contrast.
+- **Zero Raw Emojis + Icon Restraint**: Strictly ban raw UI emojis. Use one uniform icon set (`lucide-react` or `@phosphor-icons/react`, never `react-icons`) — or omit icons where pure typography is stronger.
+- **Tactile Feedback & Emil Kowalski Motion**: `active:scale-[0.97]` + explicit GPU transitions (ban `transition-all`), Reanimated + `expo-haptics` on Expo, `Cmd+K` = `0ms`, never `scale(0)`, exit faster than enter, `useReducedMotion()`.
+- **Skeletons, Multi-Step Forms, OAuth & Five States**: Dimension-matched skeletons always (zero CLS), Multi-Step Forms past `4` (Mobile) / `6` (Desktop) fields, default Google + Apple OAuth (+ GitHub/Facebook), animated 2–4 step onboarding, and all 5 UI states.
 
 ## 5. Stack Rules & Specialized Agents
 
